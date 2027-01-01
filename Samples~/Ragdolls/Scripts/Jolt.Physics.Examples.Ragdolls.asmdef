@@ -1,0 +1,18 @@
+{
+    "name": "Jolt.Physics.Examples.Ragdolls",
+    "rootNamespace": "Jolt.Physics.Examples.Ragdolls",
+    "references": [
+        "Jolt.Physics.Runtime",
+        "Jolt.Physics.Examples",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

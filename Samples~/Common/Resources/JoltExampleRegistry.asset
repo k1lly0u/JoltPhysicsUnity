@@ -1,0 +1,872 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68bc615502629a34ca3b5ac5fc531a5a, type: 3}
+  m_Name: JoltExampleRegistry
+  m_EditorClassIdentifier: Jolt.Physics.Examples::Jolt.Physics.Examples.ExampleRegistry
+  menuScenePath: Assets/Plugins/JoltPhysics/Examples/_Framework/Scenes/ExampleMenu.unity
+  groups:
+  - name: Basics
+    title: Basics
+    description: 'Rigid body basics: falling and stacking, friction, restitution,
+      damping and gravity, mass and center of mass, allowed DOFs, motion quality,
+      kinematic bodies and runtime changes, dynamic mesh, gyroscopic force, many
+      bodies, save and restore state.'
+  - name: Shapes
+    title: Shapes
+    description: 'Every shape type: convex primitives, convex hull, mesh, height
+      field, plane, static and mutable compounds, decorators, scaling and runtime
+      scale changes.'
+  - name: Constraints
+    title: Constraints
+    description: 'Joints: point, distance, fixed, cone, hinge, slider, swing twist,
+      six DOF, path, gear, rack and pinion, pulley, motors, springs, break force
+      and solver settings.'
+  - name: Characters
+    title: Characters
+    description: 'Rigid and virtual characters: slopes, stairs, moving platforms,
+      character vs character, planet gravity, a CharacterController-style script.'
+  - name: Vehicles
+    title: Vehicles
+    description: Wheeled car, motorcycle, tracked tank, a car built from six DOF
+      constraints, wheel alignment (camber, toe, king-pin, caster) and a many-vehicles
+      stress scene.
+  - name: SoftBodies
+    title: Soft Bodies
+    description: 'Soft bodies: cloth with pinned vertices, long range attachments,
+      pressure balloons, skinned cloth, contacts, properties, soft bodies against
+      every shape type, position and force updates, a stress scene.'
+  - name: Hair
+    title: Hair
+    description: 'Jolt Hair (Cosserat rod strands on the CPU compute backend): a
+      grid patch on a moving head, strands grown from a mesh, hand-authored guide
+      curves, collision with convex hulls.'
+  - name: Ragdolls
+    title: Ragdolls
+    description: 'Ragdolls built from a humanoid: a drop, a pile, and a ragdoll driven
+      by an animation.'
+  - name: Queries
+    title: Queries, Events and Materials
+    description: Raycasts, shape casts and overlaps, query filtering (shape filters,
+      IgnoreShape), collision and trigger events, contact modification, layers and
+      collision groups, physics materials, water buoyancy.
+  scenes:
+  - group: Basics
+    name: HelloWorld
+    title: Hello World
+    description: Boxes fall onto a static floor and come to rest. The floor is a
+      Box Shape without a body (a static collider); each box is a Rigid Body with
+      a Box Shape. Orange = dynamic, grey = static.
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/HelloWorld.unity
+  - group: Basics
+    name: Stacking
+    title: Stacking
+    description: 'A brick wall, a 36-box pyramid and an 8-box tower start with a
+      small gap under every row (5 cm, and 1 cm for the tower), drop onto each other,
+      then must stay stacked and fall asleep (solver stability). A tower one box
+      wide needs more solver iterations than the default 10, so its boxes set Num
+      Velocity Steps Override to 30. Islands: four separate stacks are four simulation
+      islands. A ball hits the last one; the other three keep sleeping, because only
+      the island that is touched wakes up.'
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/Stacking.unity
+  - group: Basics
+    name: Funnels
+    title: Funnels
+    description: 'Left: mixed boxes, spheres and capsules pour through a 3D funnel
+      into a bin. Right: the same in 2D. Those bodies have Allowed DOFs = Plane2D
+      (move in X and Y, turn around Z only), so they stay in the plane of the funnel
+      without any walls in front or behind.'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/Funnels.unity
+  - group: Basics
+    name: FrictionRamp
+    title: Friction Ramp
+    description: 'Boxes with friction 0 (left) to 1 (right) start at rest on a 20
+      degree ramp with friction 1. Jolt combines friction as sqrt(f1 * f2). A box
+      slides when the combined friction is below tan(20) = 0.36: the low-friction
+      boxes slide, faster the lower it is; the others stay where they are.'
+    order: 3
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/FrictionRamp.unity
+  - group: Basics
+    name: Restitution
+    title: Restitution
+    description: "Spheres (top row) and boxes (back row) with restitution 0, 0.25,
+      0.5, 0.75 and 1 drop from 8 m. Jolt uses the larger restitution of the two
+      surfaces (the floor has 0), so each one bounces back to about restitution\xB2
+      of its drop height; restitution 1 bounces back to the start."
+    order: 4
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/Restitution.unity
+  - group: Basics
+    name: DampingAndGravity
+    title: Damping And Gravity
+    description: 'Left: boxes without gravity get the same push (AddForce, VelocityChange);
+      higher Linear Damping stops them sooner. Middle: spinning boxes with Angular
+      Damping 0 to 4. Right: Gravity Factor -0.25 to 2; the last box has useGravity
+      = false until a script turns it on after 2 s.'
+    order: 5
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/DampingAndGravity.unity
+  - group: Basics
+    name: MassAndCenterOfMass
+    title: Mass And Center Of Mass
+    description: 'Left: heavy boxes on light ones (10x, 30x, 100x the mass). Big
+      mass ratios are hard for an iterative solver; these bodies use Num Velocity
+      Steps Override = 40 (default 10) and stand still. Middle: spheres lying on
+      their side. The first has an Offset Center Of Mass shape, the second gets body.centerOfMass
+      from a script; both roll upright with the weight at the bottom. The third has
+      none and stays put. Right: two floating 2 kg boxes; a script sets body.mass
+      = 20 on the second, then both get the same impulse.'
+    order: 6
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/MassAndCenterOfMass.unity
+  - group: Basics
+    name: MotionQuality
+    title: Motion Quality
+    description: 'Fast bodies (no gravity) are shot at a 10 cm wall. Per step they
+      move further than the wall is thick. Discrete (orange label) only looks for
+      contacts at the end of each step and tunnels through; LinearCast (continuous
+      collision detection) sweeps the shape along its path and stops at the wall.
+      Top lanes: 100 m/s bullets. Bottom lanes: thin ''coins'' (5 cm boxes) at 40
+      m/s.'
+    order: 7
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/MotionQuality.unity
+  - group: Basics
+    name: AllowedDOFs
+    title: Allowed DOFs
+    description: Floating boxes (no gravity) all get the same off-center kick at
+      0.5 s (AddForceAtPosition, Impulse). Each may only move along some degrees
+      of freedom (world axes). The top row sets Allowed DOFs in the inspector; the
+      bottom row sets body.constraints (RigidbodyConstraints) from a script, which
+      maps to the same thing.
+    order: 8
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/AllowedDOFs.unity
+  - group: Basics
+    name: KinematicAndRuntimeChanges
+    title: Kinematic And Runtime Changes
+    description: 'Blue bodies are kinematic, moved by a script with MovePosition
+      / MoveRotation: a platform carries a box, a paddle sweeps boxes away. At 2
+      s scripts change bodies while they run: isKinematic = false and Static to Dynamic
+      (they fall), a resting box becomes kinematic and is lifted, two stacked boxes
+      move to the Debris layer (which does not collide with itself, so the top one
+      drops through), a sphere body swaps its child shape for a tall box. A bullet
+      switched to LinearCast stops at the wall.'
+    order: 9
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/KinematicAndRuntimeChanges.unity
+  - group: Basics
+    name: Gyroscopic
+    title: Gyroscopic Force
+    description: Two T-handles float without gravity, spinning around their handle
+      (the intermediate principal axis). With Apply Gyroscopic Force on (left) the
+      spin is unstable and the handle flips over and back again (the Dzhanibekov
+      effect), as in real life. Without it (right) Jolt keeps the angular velocity
+      constant and the handle never flips.
+    order: 10
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/Gyroscopic.unity
+  - group: Basics
+    name: EdgesAndManifolds
+    title: Edges And Manifolds
+    description: 'Contact manifold: a box touches the floor with 4 contact points,
+      a lying capsule with 2, a sphere with 1. Manifold reduction: on a triangle
+      mesh a box touches many triangles; with reduction (left) their manifolds merge
+      into one of at most 4 points, without it (right) every triangle adds its own.
+      Active edges: frictionless boxes slide over a flat mesh; with Jolt''s active
+      edge detection (left lane) the internal edges are ignored, with every edge
+      active (right lane) the box can catch on them. Enhanced internal edge removal:
+      the same over a floor made of separate box tiles (one static compound).'
+    order: 11
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/EdgesAndManifolds.unity
+  - group: Basics
+    name: DynamicMesh
+    title: Dynamic Mesh
+    description: 'A dynamic body with a triangle Mesh Shape (Unity''s cube mesh,
+      scaled to a slab). A mesh has no volume, so Jolt cannot compute its mass: the
+      body uses Override Mass Properties = Mass And Inertia Provided. It falls onto
+      the floor, then boxes land on it. Note: Jolt does not collide two meshes, so
+      the floor and the falling bodies are convex shapes.'
+    order: 12
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/DynamicMesh.unity
+  - group: Basics
+    name: ManyBodies
+    title: Many Bodies
+    description: 'A script creates 300 bodies at runtime (a primitive, a shape component,
+      then AddComponent<RigidPhysicsBody>), 25 every quarter second, into a bin.
+      Jolt simulates them on all worker threads. Orange bodies are awake, blue ones
+      asleep: a body sleeps once it has rested for a while, and only bodies touching
+      a moving one wake up.'
+    order: 13
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/ManyBodies.unity
+  - group: Basics
+    name: SaveRestoreState
+    title: Save And Restore State
+    description: 'A ball smashes into a block of boxes. At 0.5 s a script saves the
+      whole physics state (PhysicsSystem.SaveState into a StateRecorderImpl: bodies,
+      contacts, constraints, global settings). At 2.5 s it restores it: everything
+      jumps back and plays the same 2 seconds again. Jolt is deterministic, so the
+      replay ends exactly where the first run did.'
+    order: 14
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/SaveRestoreState.unity
+  - group: Shapes
+    name: ConvexPrimitives
+    title: Convex Primitives
+    description: 'Jolt''s convex primitives: sphere, box, capsule, tapered capsule,
+      cylinder, tapered cylinder and triangle. Middle row: each falls as a dynamic
+      body and settles on the floor. Back row: the same shapes with no body are static
+      colliders, and a small box lands on each. Front: on a 15 degree ramp the round
+      shapes roll away while the grippy box stays put.'
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/ConvexPrimitives.unity
+  - group: Shapes
+    name: ConvexHull
+    title: Convex Hull
+    description: 'ConvexHullPhysicsShape wraps the vertices of a mesh in the smallest
+      convex shape. Front row: hulls of an icosahedron, a gem, a hexagonal prism,
+      a pyramid and a sphere fall and settle like any convex body. Back: the same
+      U-shaped mesh used as a convex hull (left) and as a mesh shape (right). The
+      hull fills the notch, so its ball rests on top; the mesh keeps the notch, so
+      its ball drops into it.'
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/ConvexHull.unity
+  - group: Shapes
+    name: MeshShape
+    title: Mesh Shape
+    description: 'MeshPhysicsShape turns a Unity mesh into a static triangle mesh.
+      Left: a 20 degree ramp with three submeshes, each with its own physics material
+      (grey: normal, blue: ice, orange: rubber). Only the box on the ice strip slides.
+      Right: two bumpy meshes probed by raycasts. The one with Per Triangle User
+      Data reports the hit triangle in JoltRaycastHit.triangleIndex (index into Mesh.triangles
+      / 3, green rays); the other reports -1 (yellow rays).'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/MeshShape.unity
+  - group: Shapes
+    name: HeightField
+    title: Height Field
+    description: 'HeightFieldPhysicsShape builds a Jolt height field from Unity TerrainData;
+      put it next to a Terrain and both line up. Left: balls and boxes roll and slide
+      into the bowl. Right: HeightFieldDeformer digs a pit into the live height field
+      (HeightFieldShape.SetHeights + BodyInterface.NotifyShapeChanged), and the ball
+      that rested at the bottom sinks into it while the boxes on the slope stay where
+      they are.'
+    order: 3
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/HeightField.unity
+  - group: Shapes
+    name: StaticCompound
+    title: Static Compound
+    description: 'Compound shapes are built from the GameObject hierarchy: each child''s
+      shape is placed by its Transform. From left: a static bridge (StaticCompoundPhysicsShape
+      on a static body) that catches two balls; a dynamic table; a nested compound
+      (two tables, each a compound, inside one compound); the same table with no
+      compound component at all, gathered automatically by its RigidPhysicsBody like
+      Unity colliders under a Rigidbody; and shapes with no body, which become static
+      colliders on their own.'
+    order: 4
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/StaticCompound.unity
+  - group: Shapes
+    name: MutableCompound
+    title: Mutable Compound
+    description: 'MutableCompoundPhysicsShape keeps its parts editable while the
+      body exists. MutableCompoundDriver edits the native MutableCompoundShape (RemoveShape
+      / AddShape, AdjustCenterOfMass) and calls BodyInterface.NotifyShapeChanged.
+      Left: a static platform loses a tile at 1.5 s, the ball on it drops through,
+      and the tile comes back at 4 s. Right: a dynamic body grows from 2 to 6 boxes,
+      then loses one; its mass follows.'
+    order: 5
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/MutableCompound.unity
+  - group: Shapes
+    name: Decorators
+    title: Decorator Shapes
+    description: 'Decorators wrap another shape on the same GameObject (Inner Shape)
+      and change it. From left: RotatedTranslated moves a box 2 m to the side, so
+      one ball lands on it and the other misses; Scaled stretches a unit box into
+      a 3 m plank; OffsetCenterOfMass puts a sphere''s weight low, so it rights itself
+      like a roly-poly toy; Empty has mass but nothing to collide with, so a box
+      falls straight through it; and decorators can be stacked (OffsetCOM of Scaled
+      of RotatedTranslated of a box).'
+    order: 6
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/Decorators.unity
+  - group: Shapes
+    name: PlaneShape
+    title: Plane Shape
+    description: 'PlanePhysicsShape is an infinite half space: everything below the
+      plane is solid, so nothing can tunnel through it. Half Extent only sizes its
+      bounds and drawing. Here the floor is a plane (no box ground). Left: shapes
+      settle on it. Middle: a ball dropped from 60 m hits it at about 34 m/s without
+      continuous collision and still ends on top. Right: a second plane with its
+      normal pointing -X is an endless wall that stops a ball rolling off a ramp.
+      Planes are static only.'
+    order: 7
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/PlaneShape.unity
+  - group: Shapes
+    name: ScaledShapes
+    title: Scaled Shapes
+    description: 'Transform scale works like it does for Unity colliders: a body
+      or static collider applies its lossy scale to its shape (Jolt wraps it in a
+      ScaledShape). Back row: every shape type scaled 2x lands exactly 2x as high.
+      Middle row: non-uniform (1.5, 0.5, 1.5) flattens them. Front left: a negative
+      X scale mirrors a wedge mesh and a wedge hull, so their balls roll the other
+      way. Front right: the ScaledPhysicsShape decorator, a height field and a triangle
+      scaled through their Transform.'
+    order: 8
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/ScaledShapes.unity
+  - group: Shapes
+    name: DynamicScaledShape
+    title: Dynamic Scaled Shape
+    description: 'Changing a body''s scale while it simulates (DynamicScaler). Far
+      left: only set transform.localScale, like with a Unity collider; the body sees
+      the new scale before the next step and rebuilds its shape (Rebuild On Scale
+      Change, on by default; this box also interpolates). Left: set transform.localScale
+      and call RigidPhysicsBody.RebuildShape() yourself. Middle: the Jolt way, BodyInterface.SetShape
+      with a new ScaledShape (updateMass = true; Rebuild On Scale Change is off so
+      the body keeps that shape). The boxes grow to 2.5x their height and lift the
+      box on top; their mass grows with them. Right: a sphere grows to twice its
+      radius (after the test run it keeps pulsing). Far right: a static box without
+      a body (implicit static collider) grows the same way from transform.localScale
+      alone and lifts the box on top.'
+    order: 9
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/DynamicScaledShape.unity
+  - group: Constraints
+    name: BasicJoints
+    title: Basic Joints
+    description: 'Point: a chain of ball joints swings down. Distance: a rigid rod
+      (min = max) and a rope (min 0) that catches a falling ball. Fixed: two welded
+      boxes tumble as one; a cantilever reports the force and torque it carries.
+      Cone: an arm droops until its axis hits the 30 degree cone. Enable Collision:
+      an arm hinged to a post passes through the post when Enable Collision is off
+      (the default, like Unity joints) and lands on it when on.'
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/BasicJoints.unity
+  - group: Constraints
+    name: Hinge
+    title: Hinge
+    description: 'Every hinge turns around the world Z axis (towards the camera).
+      Angles follow Unity''s HingeJoint: the arm relative to what it is attached
+      to, positive as Quaternion.AngleAxis(+angle, axis), so a falling arm reads
+      negative and the position motor lifts its arm to +60. Stations: free, limits
+      [-45, 30], soft limits (spring), friction that holds and friction that slips,
+      a velocity motor (+90 deg/s), a position motor and a PositionAndVelocity motor
+      that follows a moving target.'
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/Hinge.unity
+  - group: Constraints
+    name: Slider
+    title: Slider
+    description: 'Blocks slide along one axis (drawn as a thin rail). Position is
+      the block relative to what it is attached to, positive along the axis. Stations:
+      limits on a slope, soft limits (spring) on a vertical rail, friction that holds
+      and friction that slips, a velocity motor (+0.4 m/s), a position motor that
+      lifts its block 1 m and a PositionAndVelocity motor that follows a moving target.'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/Slider.unity
+  - group: Constraints
+    name: SwingTwist
+    title: Swing Twist
+    description: 'A shoulder-style joint (Unity''s CharacterJoint). The Axis is the
+      twist axis, the Secondary Axis the plane axis. Horizontal arms droop until
+      a swing limit stops them: a 30 deg cone, then a 15 deg and a 60 deg plane half
+      angle (the plane half angle limits swinging in the plane of the twist and plane
+      axes, which is how an arm with an up plane axis droops; the normal half angle
+      limits swinging out of it). Hanging arms twist with a velocity motor into the
+      +45 / -20 deg twist limits. Friction holds an arm up, and position motors turn
+      an arm to a target rotation of 30 deg twist and 25 deg swing.'
+    order: 3
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/SwingTwist.unity
+  - group: Constraints
+    name: SixDOF
+    title: Six DOF
+    description: 'One configurable joint (Unity''s ConfigurableJoint) with each of
+      the 6 axes Free, Limited or Locked. Frame: X = Axis (world +X here), Y = Secondary
+      Axis (world +Y), Z = X x Y. Stations: a block that may only drop 1 m; a hinge-like
+      arm limited to [-10, 40] deg around X; a cone made of Y/Z rotation limits;
+      a free ball joint; everything locked; a translation motor that moves its block
+      +1.5 m along X; a rotation motor that lifts its arm to -50 deg around X.'
+    order: 4
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/SixDOF.unity
+  - group: Constraints
+    name: PathConstraint
+    title: Path Constraint
+    description: 'Carts ride along Hermite paths (drawn with small markers at the
+      control points). Left: a looping track with a velocity motor at 2 m/s. Middle:
+      a wavy track with a position motor that drives its cart to fraction 3 (the
+      4th control point). Right: a U-shaped track without a motor; gravity rocks
+      the cart back and forth. Every cart must stay on its path at the fraction the
+      constraint reports.'
+    order: 5
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/PathConstraint.unity
+  - group: Constraints
+    name: Mechanisms
+    title: Mechanisms
+    description: 'Gear: a motor turns the small gear (10 teeth) at +90 deg/s; the
+      gear constraint makes the big gear (20 teeth) turn the other way at half the
+      speed. Rack and pinion: a motor turns the pinion (radius 0.5 m) at +45 deg/s
+      and the rack slides +X at 0.39 m/s. Pulleys: a 3 kg box lifts a 1 kg box over
+      two pulleys (ratio 1); with ratio 2 a 1 kg box balances a 2 kg box.'
+    order: 6
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/Mechanisms.unity
+  - group: Constraints
+    name: Springs
+    title: Springs
+    description: 'Balls hang from distance constraints with a 2 m rest length made
+      soft by a spring (like Unity''s SpringJoint). They bounce, settle and hang
+      lower the softer the spring: by g / (2 pi f)^2 in Frequency mode, m g / k in
+      Stiffness mode, and g / k in Mass Normalized mode, where a 1 kg and a 10 kg
+      ball sink the same distance. The readout shows the distance in metres.'
+    order: 7
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/Springs.unity
+  - group: Constraints
+    name: SolverSettings
+    title: Solver Settings
+    description: 'Priority: two welded cantilever chains, one with priorities rising
+      towards the tip and one falling (Jolt solves higher priorities later). Step
+      overrides: two ropes with a 20 kg ball on light links; the right one uses 40
+      velocity / 10 position iterations instead of the defaults and stretches much
+      less. Singularity: a box is flipped 180 deg on a nearly locked hinge and must
+      find its way back. Center of mass change: the links of a hinge chain move their
+      center of mass every second and the joints must stay attached.'
+    order: 8
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/SolverSettings.unity
+  - group: Constraints
+    name: BreakForce
+    title: Break Force
+    description: 'Joints with Break Force / Break Torque, like Unity joints: after
+      every step the force (N) and torque (N m) a joint applied are compared with
+      its limits; a joint that exceeds one sends OnJointBreak(float) to its GameObject
+      and is destroyed (or only disabled when Destroy On Break is off). 10 kg boxes
+      weigh 98 N: a 200 N joint holds, a 50 N joint breaks at once, and a 300 N joint
+      breaks when a growing extra load passes about 200 N. A 5 kg beam welded at
+      one end puts 49 N m on its weld: 30 N m breaks, 100 N m holds.'
+    order: 9
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/BreakForce.unity
+  - group: Characters
+    name: RigidCharacterCourse
+    title: Rigid Character Course
+    description: 'Five rigid-body characters (PhysicsCharacter, Jolt''s Character)
+      walk their lanes with SimpleMove: up a 20 degree slope, into a 55 degree slope
+      they must not climb (steeper than the 45 degree slope limit), up low steps
+      that the rounded capsule rides over, into three crates they push with their
+      body, and onto a block they jump on.'
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/RigidCharacterCourse.unity
+  - group: Characters
+    name: VirtualCharacterCourse
+    title: Virtual Character Course
+    description: 'Virtual characters (PhysicsCharacterVirtual, Jolt''s CharacterVirtual)
+      driven by DesiredVelocity: up a 35 degree slope, blocked by a 60 degree one,
+      up and down 0.25 m stairs with stick-to-floor on (stays grounded) and off (flies
+      off each step), and standing still on a sliding platform, a spinning disk and
+      an elevator, which carry them.'
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/VirtualCharacterCourse.unity
+  - group: Characters
+    name: PlanetGravity
+    title: Planet Gravity
+    description: 'Mirrors Jolt''s CharacterPlanetTest. A virtual character walks
+      around a small planet: every step its up direction is set away from the planet
+      center (PhysicsCharacterVirtual.Up), its capsule is turned to match and gravity
+      toward the center is added by PlanetCharacter, which updates the character
+      by hand. The spheres have a gravity factor of 0 and are pulled to the center
+      by PlanetGravity, so they settle on the surface all around.'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/PlanetGravity.unity
+  - group: Characters
+    name: CharacterVsCharacter
+    title: Character vs Character
+    description: Virtual characters collide with each other (Jolt's CharacterVsCharacterCollision,
+      on by default). Two walk head-on down a corridor and stop nose to nose; eight
+      gather at one point and crowd around it without overlapping (Jolt's CharacterGatheringTest);
+      a walker pushes an idle character that can be pushed, but not one with Can
+      Be Pushed off.
+    order: 3
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/CharacterVsCharacter.unity
+  - group: Characters
+    name: CharacterControllerStyle
+    title: CharacterController Style
+    description: 'PhysicsCharacterVirtual used like Unity''s CharacterController
+      from an ordinary script (ControllerStyleCharacter). ''Player'' calls Move()
+      every frame with its own gravity, jumps a bar when isGrounded, crouches into
+      a low tunnel (TryResizeCapsule) and can only stand up again once CanResizeCapsule
+      finds room, and pushes a crate from OnJoltControllerColliderHit (its own body
+      pushing is off) until the crate hits a wall (collisionFlags Sides). ''Simple
+      Mover'' uses SimpleMove(): up a ramp and off the edge, landing with the controller''s
+      gravity.'
+    order: 4
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/CharacterControllerStyle.unity
+  - group: Vehicles
+    name: Car
+    title: Car
+    description: 'A rear-wheel drive car on a WheeledVehiclePhysicsConstraint: engine,
+      automatic gear box, differential, anti-roll bars, suspension and Jolt''s tire
+      friction model. The autopilot laps the oval, shifting up on the straights,
+      braking for the corners and crossing speed bumps.'
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/Car.unity
+  - group: Vehicles
+    name: Motorcycle
+    title: Motorcycle
+    description: A two-wheeled MotorcycleVehiclePhysicsConstraint (Jolt's MotorcycleTest,
+      loosely a Yamaha XJ 900). The front fork has 30 deg of caster; the lean controller
+      balances the bike and leans it into the turns while the autopilot rides an
+      oval. Brakes are eased off while leaning so the bike does not slide out.
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/Motorcycle.unity
+  - group: Vehicles
+    name: Tank
+    title: Tank
+    description: 'A TrackedVehiclePhysicsConstraint: two tracks of nine road wheels
+      each, driven by the last wheel of the track. It steers by slowing one track
+      and turns on the spot by running the tracks in opposite directions. The autopilot
+      drives a square over a log, pivoting at the corners, while the turret and barrel
+      (hinges with position motors) sweep. In manual mode they follow the camera.'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/Tank.unity
+  - group: Vehicles
+    name: SixDOFCar
+    title: Six DOF Car
+    description: 'A car without a vehicle constraint: the chassis and four cylinder
+      wheels are ordinary bodies joined by SixDOFPhysicsConstraints. Translation
+      Y is the suspension (a position motor is the spring), rotation X is the axle,
+      the front wheels steer with position motors on rotation Y / Z and are driven
+      by a velocity motor on rotation X. Compare it with the Car scene, which uses
+      Jolt''s ray-cast vehicle model.'
+    order: 3
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/SixDOFCar.unity
+  - group: Vehicles
+    name: VehicleStress
+    title: Vehicle Stress
+    description: 48 cars, each its own WheeledVehiclePhysicsConstraint, drive in
+      lanes across rough mesh terrain. To save time they use ray wheel casts tested
+      every other step, and stop testing while asleep (Jolt's VehicleStressTest settings).
+      Every car follows its own autopilot route.
+    order: 4
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/VehicleStress.unity
+  - group: Vehicles
+    name: WheelAlignment
+    title: Wheel Alignment
+    description: Two cars drive straight ahead with the steering held at zero. The
+      red car has positive camber (wheel tops lean outward) and toe-in, the blue
+      car negative camber and toe-out; both have king-pin and caster on the front
+      wheels. The angles are given once per wheel and mirrored for the left side,
+      so the left and right wheels lean symmetrically, their side forces cancel and
+      the cars keep their line.
+    order: 5
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/WheelAlignment.unity
+  - group: SoftBodies
+    name: SoftVsShapes
+    title: Soft Body vs Shapes
+    description: 'Left: a jelly cube (volume constraints) and a balloon (pressure)
+      land on the floor and on a heavy rigid sphere. A low wall keeps them apart:
+      Jolt 5.7 soft bodies only collide with rigid bodies, not with other soft bodies.
+      Middle: a cloth pinned at its corners catches a sphere, box, capsule, cylinder,
+      convex hull and compound. Right: a sphere shot down at 25 m/s (Linear Cast)
+      is caught by a cloth instead of tunnelling through it.'
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SoftVsShapes.unity
+  - group: SoftBodies
+    name: SoftBodyProperties
+    title: Soft Body Properties
+    description: 'Friction: jelly cubes with friction 1, 0.15 and 0 on a 25 degree
+      ramp (friction 1); the lower the friction, the further they slide. Restitution:
+      balloons with restitution 0, 0.5 and 0.95 drop on the floor; restitution acts
+      per particle, so a pressurized balloon''s own springiness dominates its bounce.
+      Gravity factor: cubes with gravity factor 1, 0.4 and 0; the last one floats.
+      Vertex radius: two loose cloths rest on the floor at a height equal to their
+      vertex radius (0.01 and 0.2).'
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SoftBodyProperties.unity
+  - group: SoftBodies
+    name: PressureBalloons
+    title: Pressure Balloons
+    description: 'Front row: soft spheres with pressure 0, 300, 1000 and 3000 fall
+      on the floor. Without pressure the sphere collapses like an empty bag; the
+      more pressure, the more it keeps its round shape. Back: a 50 kg box (Allowed
+      DOFs: up and down only) rests on a balloon, and a flat balloon is pumped up
+      at runtime (SoftPhysicsBody.Pressure) until it lifts its box.'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/PressureBalloons.unity
+  - group: SoftBodies
+    name: Cloth
+    title: Cloth
+    description: 'Front: three cloth strips held along one edge (pinned vertices,
+      Pin Mode Local Boxes). With Bend Type None the strip folds down freely; Distance
+      and Dihedral bend constraints resist folding, so the free end droops less.
+      Back left: a flag pinned to a kinematic pole (Pin Anchor) follows the pole
+      as it moves. Back right: a curtain pinned at two vertex indices (Pin Mode Explicit)
+      hangs from its corners.'
+    order: 3
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/Cloth.unity
+  - group: SoftBodies
+    name: UpdatePositionAndForce
+    title: Update Position, Force, Sensor
+    description: 'Left: four jelly cubes with Update Position and Make Rotation Identity
+      on or off. With Update Position on, the body (and its GameObject) follows the
+      particles; with it off the GameObject stays where it was created while the
+      particles still fall. Middle: wind (AddForce on a soft body, spread over its
+      particles) blows one hanging cloth; the other has no wind. Right: a balloon
+      falls through a static sensor box, which reports a trigger Enter.'
+    order: 4
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/UpdatePositionAndForce.unity
+  - group: SoftBodies
+    name: SoftBodyStress
+    title: Soft Body Stress
+    description: 'Left: 36 balloons (pressure 2000) packed side by side, each carrying
+      a 40 kg box. Right: a 53 x 53 cloth pinned along its border (a trampoline)
+      catches 9 falling 10 kg spheres. A cloth pinned on all sides must be able to
+      stretch (edge compliance above 0) to give way; an inextensible one fights the
+      spheres and throws them off. Over 8600 soft body particles in total: the balloons
+      must hold their boxes up and the cloth must hold every sphere.'
+    order: 5
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SoftBodyStress.unity
+  - group: SoftBodies
+    name: SkinnedCloth
+    title: Skinned Cloth
+    description: 'A cape skinned to an animated two-bone SkinnedMeshRenderer (the
+      bones are moved by a script, like an Animator would). The SoftPhysicsBody uses
+      it as Skin Source: every particle is tied to its skinned position and may move
+      at most Skin Max Distance (0.35 m) away from it, scaled by vertex color alpha
+      (0 at the sewn top edge, 1 at the hem). The cape lags and swings behind the
+      character and collides with the kinematic torso.'
+    order: 6
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SkinnedCloth.unity
+  - group: SoftBodies
+    name: SoftBodyContacts
+    title: Soft Body Contacts
+    description: 'A 50 kg sphere drops onto each pinned cloth. The Rigid Body Interaction
+      settings change the contact: ''Cloth 10x mass'' (Soft Body Inverse Mass Scale
+      0.1) gives way less, ''Sphere 4x mass'' (Other Body Inverse Mass Scale 0.25)
+      sinks deeper, ''Sensor'' (Contacts As Sensor) reports trigger events and lets
+      the sphere through, ''Rejected'' returns RejectContact from the ContactValidate
+      event (worker thread) so nothing touches. Red rays: particle contacts from
+      SoftPhysicsBody.Contacts, read on the main thread in ContactsUpdated.'
+    order: 7
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SoftBodyContacts.unity
+  - group: SoftBodies
+    name: LRA
+    title: Long Range Attachments
+    description: Three stretchy cloths (edge compliance 0.001) are pinned along one
+      edge and fall to hang. Without LRA constraints the cloth stretches under its
+      own weight. Euclidean and Geodesic LRA constraints keep every particle within
+      its rest distance of the pinned edge (Lra Type, Lra Max Distance Multiplier),
+      so those cloths hang at their real length.
+    order: 8
+    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/LRA.unity
+  - group: Hair
+    name: HairOnSphere
+    title: Hair on a Moving Sphere
+    description: 'A PhysicsHair grid patch grows on top of a kinematic ''head'' that
+      swings left and right and turns. The roots follow the body, the strands lag
+      behind and drape over the head. Left: hair collision on, the strands stay outside
+      the head. Right: collision off, the strands sink into it. Jolt 5.7 hair collides
+      with Convex Hull shapes only, so the heads use ConvexHullPhysicsShape (a sphere
+      or box shape would be ignored). Hair runs on Jolt''s CPU compute backend.'
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Hair/Scenes/HairOnSphere.unity
+  - group: Hair
+    name: HairFromMesh
+    title: Hair from a Mesh
+    description: 'PhysicsHair with Source = Mesh Vertices grows one strand per vertex
+      along its normal. Left: a lawn grown from a flat 11 x 11 grid; a kinematic
+      roller sweeps through it and pushes the blades over. Right: a ''dandelion''
+      grown from every vertex of a small sphere swings on a stick. Jolt 5.7 hair
+      collides with Convex Hull shapes only, so the roller and the ball use ConvexHullPhysicsShape.'
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Hair/Scenes/HairFromMesh.unity
+  - group: Hair
+    name: HairGuideCurves
+    title: Hair Guide Curves
+    description: 'PhysicsHair with Source = Guide Curves: 24 hand-authored S-shaped
+      strands (local points from root to tip, resampled to 16 vertices each) hang
+      from a clip that swings from side to side. The strands fall onto a static ball
+      below and drape around it. The ball is a ConvexHullPhysicsShape without a body
+      (a static collider): Jolt 5.7 hair collides with Convex Hull shapes only.'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Hair/Scenes/HairGuideCurves.unity
+  - group: Ragdolls
+    name: RagdollDrop
+    title: Ragdoll Drop
+    description: 'Three ragdolls built from a plain Unity bone hierarchy with the
+      package''s humanoid ragdoll builder (PhysicsRagdollBuilder: capsule limbs,
+      box pelvis and chest, sphere head, swing-twist joints with human limits, knees
+      and elbows bending one way) fall onto a staircase: one upright, one lying flat,
+      one head first. They tumble down and come to rest without their joints pulling
+      apart.'
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Ragdolls/Scenes/RagdollDrop.unity
+  - group: Ragdolls
+    name: RagdollPile
+    title: Ragdoll Pile
+    description: 'Mirrors Jolt''s RigPileTest: 15 ragdolls (165 bodies, 150 swing-twist
+      joints) are dropped in crossed layers into a pit and settle into a pile. Shows
+      many ragdolls touching each other with parent/child collisions off inside each
+      ragdoll and on between ragdolls (every ragdoll gets its own collision group;
+      ragdolls that share a group ID do not collide with each other).'
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Ragdolls/Scenes/RagdollPile.unity
+  - group: Ragdolls
+    name: AnimatedRagdoll
+    title: Animated Ragdoll
+    description: 'A procedural humanoid with an Animator plays a looping clip made
+      in code. The ragdoll on it (built with the humanoid ragdoll builder, Follow
+      Animation on) is driven toward the animated pose three ways: Kinematic (bodies
+      moved to the pose; the sweeping arm knocks a ball off its stand), Motors (dynamic
+      bodies pulled by joint motors, root kinematic; a thrown ball knocks it and
+      it recovers) and limp then back (GoLimp after 2 s, BlendToAnimation after 5
+      s). The grey figure beside each one plays the same animation without physics,
+      as the target.'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Ragdolls/Scenes/AnimatedRagdoll.unity
+  - group: Queries
+    name: RayAndShapeCasts
+    title: Ray and Shape Casts
+    description: 'Left: JoltPhysics.Raycast like Physics.Raycast. The ray that uses
+      the global setting stops at the green trigger, QueryTriggerInteraction.Ignore
+      passes it, RaycastNonAlloc reports all three hits.
+
+      Middle: casts straight
+      down at a shelf with a 0.6 m gap. The ray, the small box and the capsule laid
+      along the gap reach the ground; the 1 m sphere and the capsule across the gap
+      stop on the shelf.
+
+      Right: PhysicsTrace from inside a player that carries
+      a shield. A plain ray hits the player itself, IgnoreGameObject skips the player
+      but hits the shield (its own body), IgnoreGameObjectHierarchy skips both, and
+      adding IgnoreTriggers also skips the trigger.
+
+      Front: the ignore lists
+      work on static colliders (shapes without a body) too, directly or under a parent.'
+    order: 0
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/RayAndShapeCasts.unity
+  - group: Queries
+    name: Overlaps
+    title: Overlaps
+    description: 'Each station has a 3 x 3 grid of static pegs and one overlap query
+      at its center; the pegs it finds turn yellow. JoltPhysics.OverlapSphereNonAlloc,
+      OverlapBoxNonAlloc (turned 45 degrees) and OverlapCapsuleNonAlloc work like
+      Unity''s and return the colliders (PhysicsShape) touching the volume, one per
+      collider: the back station overlaps a body with three child colliders and finds
+      the two it touches. The cylinder uses PhysicsTrace.OverlapCylinder(...).RunAll.
+      Turn on gizmos to see the query volumes.'
+    order: 1
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/Overlaps.unity
+  - group: Queries
+    name: SensorsAndTriggers
+    title: Sensors and Triggers
+    description: 'A body with Is Sensor on is a trigger: it reports contacts but
+      nothing bounces off it. The TriggerZone script receives OnJoltTriggerEnter
+      / Stay / Exit on the main thread after each step, like OnTriggerEnter, and
+      turns orange while something is inside.
+
+      Left: balls fall through a floating
+      zone (3 enters, 3 exits). Middle: balls come to rest inside a zone; a body
+      that falls asleep in a trigger gets no Exit, like in Unity. Right: kinematic
+      sensors sweep over static pegs; only the one with Collide Kinematic Vs Non
+      Dynamic on detects them.'
+    order: 2
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/SensorsAndTriggers.unity
+  - group: Queries
+    name: CollisionEvents
+    title: Collision Events
+    description: 'The CollisionReporter script implements IJoltCollisionEnterHandler,
+      Stay and Exit (or declare void OnJoltCollisionEnter(JoltCollision c) like OnCollisionEnter).
+      Callbacks arrive on the main thread after each physics step. Red dots are the
+      contact points of the last callback.
+
+      Left: two 1 kg balls dropped from
+      2 m and 8 m; JoltCollision.impulse is larger for the higher drop. Middle: a
+      bouncy ball gets Enter and Exit on every bounce. Right: a box resting flat
+      touches the floor with 4 contact points and gets Stay every step until it falls
+      asleep.'
+    order: 3
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/CollisionEvents.unity
+  - group: Queries
+    name: LayersAndFiltering
+    title: Layers and Filtering
+    description: 'This scene uses its own Jolt configuration (Queries/Assets/LayersConfiguration)
+      with five object layers: NonMoving, Moving, Debris (not with itself), Glass
+      (static, stops only Moving) and Ghost (lands only on NonMoving).
+
+      1:
+      the glass shelf holds the Moving box; Debris and Ghost fall through. 2: Debris
+      boxes fall through each other, Moving boxes stack. 3: a ray with layerMask
+      = 1 << Debris skips the Moving box. 4: jointed bodies do not collide by default
+      (Joint.enableCollision off): the left flap swings through its block, the right
+      one (enableCollision on) lands on it. 5: a collision group with a GroupFilterTable
+      lets the left box fall through the plank while the right box lands on it.'
+    order: 4
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/LayersAndFiltering.unity
+  - group: Queries
+    name: PhysicsMaterials
+    title: Physics Materials
+    description: 'PhysicsMaterialAsset is the PhysicMaterial of Jolt shapes: friction,
+      bounciness and how each combines with the other surface (Average < Minimum
+      < Multiply < Maximum; the higher mode of the two wins).
+
+      Left: four boxes
+      on a wood ramp (friction 0.5). Ice (0, Minimum) races down, Felt (0, Average)
+      slides, Plastic (0.8, Multiply = 0.4) creeps, Rubber (1, Maximum) holds.
+
+      Middle:
+      balls with bounciness 0, 0.5 and 0.9 (Maximum) bounce in that order; the last
+      ball has 0.9 with Average, so against the floor (no material, 0) it bounces
+      like 0.45.
+
+      Right: one mesh with a material per submesh: the box on the
+      ice half slides, the one on the rubber half stays.'
+    order: 5
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/PhysicsMaterials.unity
+  - group: Queries
+    name: WaterBuoyancy
+    title: Water and Buoyancy
+    description: 'The WaterVolume script finds the dynamic bodies in its box with
+      JoltPhysics.OverlapBoxNonAlloc every step and calls body.ApplyBuoyancyImpulse
+      (Jolt''s buoyancy and drag from the submerged volume). The blue strip marks
+      the water line (2 m).
+
+      Left pool: crates, balls, a barrel, a capsule
+      and a small boat float (buoyancy 1.5); the anchor has a Buoyancy component
+      with 0.4 and sinks. Right: a river whose current (fluid velocity) carries the
+      balls along.'
+    order: 6
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/WaterBuoyancy.unity
+  - group: Queries
+    name: ContactModification
+    title: Contact Modification
+    description: 'Scripts derived from ContactModifier subscribe to PhysicsSystem.OnContactAdded
+      / OnContactPersisted and edit the ref ContactSettings before Jolt solves the
+      contact (on worker threads: compare body ids only).
+
+      Left: ConveyorBelt
+      sets a surface velocity on a static belt, which carries the boxes. Middle:
+      two boxes with friction 1 on a steep ramp; PairFriction sets the combined friction
+      of one box with the ramp to 0.05, so only it slides. Right (no gravity): a
+      ball hits a resting ball. Top: normal masses, both move on at half speed. Middle:
+      ContactMassScale makes the left ball 10x heavier in that contact. Bottom: it
+      makes the right ball immovable for that contact, like a wall.'
+    order: 7
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/ContactModification.unity
+  - group: Queries
+    name: QueryFiltering
+    title: Query Filtering
+    description: 'Per-shape filters on PhysicsTrace, wired into Jolt''s ShapeFilter.
+      In every station the lower probe is a plain query and the upper one is filtered.
+
+      1:
+      IgnoreShape(Near Plate) skips one child of a compound body; the ray still hits
+      the body''s Far Plate.
+
+      2: WithShapeFilter(s => !s.name.StartsWith("Glass"))
+      lets a sphere cast pass the glass child of a compound.
+
+      3: an overlap
+      sphere with IgnoreShape(Middle Block) reports the two outer blocks of the same
+      body.
+
+      4: WithShapeFilter on static colliders (shapes without a body):
+      the ray passes the glass window.'
+    order: 8
+    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/QueryFiltering.unity

@@ -1,0 +1,7 @@
+namespace Jolt.Physics.Examples.Shapes
+{
+    // Keeps this group's assembly compiled and referencable by its Editor builders before it has scripts of its own.
+    internal static class ShapesAssembly
+    {
+    }
+}

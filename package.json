@@ -1,0 +1,74 @@
+{
+  "name": "com.blackout.joltphysics",
+  "displayName": "Jolt Physics for Unity",
+  "version": "1.0.0",
+  "license": "MIT",
+  "unity": "6000.3",
+  "description": "Jolt Physics 5.7.0 for Unity: rigid bodies, shapes, constraints, characters, vehicles, ragdolls and soft bodies through MonoBehaviour components, with native libraries for Windows, macOS, Linux, Android and iOS.",
+  "keywords": [
+    "physics",
+    "jolt",
+    "rigidbody",
+    "simulation"
+  ],
+  "author": {
+    "name": "k1lly0u"
+  },
+  "dependencies": {
+    "com.unity.burst": "1.8.28",
+    "com.unity.collections": "2.6.2",
+    "com.unity.mathematics": "1.3.3"
+  },
+  "samples": [
+    {
+      "displayName": "Common",
+      "description": "Shared example scripts (camera, on-screen info, the example menu). Import this first: every other sample needs it.",
+      "path": "Samples~/Common"
+    },
+    {
+      "displayName": "Basics",
+      "description": "Rigid body basics: falling and stacking, friction, restitution, damping and gravity, mass and center of mass, allowed DOFs, motion quality, kinematic bodies and runtime changes, dynamic mesh, gyroscopic force, many bodies, save and restore state.",
+      "path": "Samples~/Basics"
+    },
+    {
+      "displayName": "Shapes",
+      "description": "Every shape type: convex primitives, convex hull, mesh, height field, plane, static and mutable compounds, decorators, scaling and runtime scale changes.",
+      "path": "Samples~/Shapes"
+    },
+    {
+      "displayName": "Constraints",
+      "description": "Joints: point, distance, fixed, cone, hinge, slider, swing twist, six DOF, path, gear, rack and pinion, pulley, motors, springs, break force and solver settings.",
+      "path": "Samples~/Constraints"
+    },
+    {
+      "displayName": "Characters",
+      "description": "Rigid and virtual characters: slopes, stairs, moving platforms, character vs character, planet gravity, a CharacterController-style script.",
+      "path": "Samples~/Characters"
+    },
+    {
+      "displayName": "Vehicles",
+      "description": "Wheeled car, motorcycle, tracked tank, a car built from six DOF constraints, wheel alignment (camber, toe, king-pin, caster) and a many-vehicles stress scene.",
+      "path": "Samples~/Vehicles"
+    },
+    {
+      "displayName": "Soft Bodies",
+      "description": "Soft bodies: cloth with pinned vertices, long range attachments, pressure balloons, skinned cloth, contacts, properties, soft bodies against every shape type, position and force updates, a stress scene.",
+      "path": "Samples~/SoftBodies"
+    },
+    {
+      "displayName": "Hair",
+      "description": "Jolt Hair (Cosserat rod strands on the CPU compute backend): a grid patch on a moving head, strands grown from a mesh, hand-authored guide curves, collision with convex hulls.",
+      "path": "Samples~/Hair"
+    },
+    {
+      "displayName": "Ragdolls",
+      "description": "Ragdolls built from a humanoid: a drop, a pile, and a ragdoll driven by an animation.",
+      "path": "Samples~/Ragdolls"
+    },
+    {
+      "displayName": "Queries, Events and Materials",
+      "description": "Raycasts, shape casts and overlaps, query filtering (shape filters, IgnoreShape), collision and trigger events, contact modification, layers and collision groups, physics materials, water buoyancy.",
+      "path": "Samples~/Queries"
+    }
+  ]
+}

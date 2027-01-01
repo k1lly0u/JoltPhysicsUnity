@@ -1,0 +1,24 @@
+{
+    "name": "Jolt.Physics.Examples",
+    "rootNamespace": "Jolt.Physics.Examples",
+    "references": [
+        "Jolt.Physics.Runtime",
+        "Unity.Mathematics",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "JOLT_EXAMPLES_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}

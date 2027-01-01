@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e823ce05d71457db2bf9f674771580c, type: 3}
+  m_Name: LayersConfiguration
+  m_EditorClassIdentifier: Jolt.Physics.Runtime::Jolt.Physics.Configuration.JoltConfiguration
+  physicsLayers:
+    broadPhaseLayers:
+    - Name: NonMoving
+    - Name: Moving
+    objectLayers:
+    - Name: NonMoving
+      BroadPhaseLayer: 0
+    - Name: Moving
+      BroadPhaseLayer: 1
+    - Name: Debris
+      BroadPhaseLayer: 1
+    - Name: Glass
+      BroadPhaseLayer: 0
+    - Name: Ghost
+      BroadPhaseLayer: 1
+    collisionMatrix: 00010100010101010100010100000000010000000100000000
+  autoCreateWorld: 1
+  defaultStaticLayer: 0
+  defaultMovingLayer: 1
+  maxBodies: 10240
+  numBodyMutexes: 0
+  maxBodyPairs: 65536
+  maxContactConstraints: 10240
+  maxInFlightBodyPairs: 16384
+  stepListenersBatchSize: 8
+  stepListenerBatchesPerJob: 1
+  baumgarte: 0.2
+  speculativeContactDistance: 0.02
+  penetrationSlop: 0.02
+  linearCastThreshold: 0.75
+  linearCastMaxPenetration: 0.25
+  manifoldTolerance: 0.001
+  maxPenetrationDistance: 0.2
+  bodyPairCacheMaxDeltaPositionSq: 0.000001
+  bodyPairCacheCosMaxDeltaRotationDiv2: 0.9998477
+  contactNormalCosMaxDeltaRotation: 0.9961947
+  contactPointPreserveLambdaMaxDistSq: 0.0001
+  internalEdgeRemovalVertexToleranceSq: 0.00000001
+  numVelocitySteps: 10
+  numPositionSteps: 2
+  minVelocityForRestitution: 1
+  timeBeforeSleep: 0.5
+  pointVelocitySleepThreshold: 0.03
+  constraintWarmStart: 1
+  useBodyPairContactCache: 1
+  useManifoldReduction: 1
+  useLargeIslandSplitter: 1
+  allowSleeping: 1
+  checkActiveEdges: 1
+  collisionSteps: 1
+  gravity: {x: 0, y: -9.81, z: 0}
+  maxJobs: 2048
+  maxBarriers: 8
+  tempAllocatorSize: 16777216

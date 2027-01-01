@@ -1,0 +1,18 @@
+﻿{
+  "name": "Jolt.Physics.Editor",
+  "rootNamespace": "Jolt.Physics.Editor",
+  "references": [
+    "Jolt.Physics.Runtime"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
