@@ -45,11 +45,11 @@ namespace Jolt.Physics.Examples
                 return null;
             }
 
-            return Load(registry.menuScenePath);
+            return Load(registry.MenuScenePath);
         }
 
         /// <summary>Loads <paramref name="scene"/> in place of the current scene.</summary>
-        public static AsyncOperation Load(ExampleSceneInfo scene) => scene != null ? Load(scene.scenePath) : null;
+        public static AsyncOperation Load(ExampleSceneInfo scene) => scene != null ? Load(scene.ScenePath) : null;
 
         /// <summary>
         /// Loads the scene at <paramref name="scenePath"/> in place of the current scene, or next to it with

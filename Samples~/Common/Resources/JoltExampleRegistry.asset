@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68bc615502629a34ca3b5ac5fc531a5a, type: 3}
   m_Name: JoltExampleRegistry
   m_EditorClassIdentifier: Jolt.Physics.Examples::Jolt.Physics.Examples.ExampleRegistry
-  menuScenePath: Assets/Plugins/JoltPhysics/Examples/_Framework/Scenes/ExampleMenu.unity
+  menuSceneGuid: e8279b99f0e5d264186165c68bd91371
+  menuSceneName: ExampleMenu
   groups:
   - name: Basics
     title: Basics
@@ -66,7 +67,7 @@ MonoBehaviour:
       Box Shape without a body (a static collider); each box is a Rigid Body with
       a Box Shape. Orange = dynamic, grey = static.
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/HelloWorld.unity
+    sceneGuid: 46e35320e8208724b8097b2ac85eb4a1
   - group: Basics
     name: Stacking
     title: Stacking
@@ -78,7 +79,7 @@ MonoBehaviour:
       islands. A ball hits the last one; the other three keep sleeping, because only
       the island that is touched wakes up.'
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/Stacking.unity
+    sceneGuid: a10d9a9a17c485a4392838d498f51cee
   - group: Basics
     name: Funnels
     title: Funnels
@@ -87,7 +88,7 @@ MonoBehaviour:
       (move in X and Y, turn around Z only), so they stay in the plane of the funnel
       without any walls in front or behind.'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/Funnels.unity
+    sceneGuid: b1703de2a2705d745b5395eea212db1d
   - group: Basics
     name: FrictionRamp
     title: Friction Ramp
@@ -96,7 +97,7 @@ MonoBehaviour:
       slides when the combined friction is below tan(20) = 0.36: the low-friction
       boxes slide, faster the lower it is; the others stay where they are.'
     order: 3
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/FrictionRamp.unity
+    sceneGuid: 59fc4a24132eab045b4b75809db236b0
   - group: Basics
     name: Restitution
     title: Restitution
@@ -105,7 +106,7 @@ MonoBehaviour:
       surfaces (the floor has 0), so each one bounces back to about restitution\xB2
       of its drop height; restitution 1 bounces back to the start."
     order: 4
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/Restitution.unity
+    sceneGuid: 90138ff9f95db604dacda90aaead1fe3
   - group: Basics
     name: DampingAndGravity
     title: Damping And Gravity
@@ -114,7 +115,7 @@ MonoBehaviour:
       Damping 0 to 4. Right: Gravity Factor -0.25 to 2; the last box has useGravity
       = false until a script turns it on after 2 s.'
     order: 5
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/DampingAndGravity.unity
+    sceneGuid: 65bb3bb479a7bd940934416e1c47486e
   - group: Basics
     name: MassAndCenterOfMass
     title: Mass And Center Of Mass
@@ -126,7 +127,7 @@ MonoBehaviour:
       none and stays put. Right: two floating 2 kg boxes; a script sets body.mass
       = 20 on the second, then both get the same impulse.'
     order: 6
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/MassAndCenterOfMass.unity
+    sceneGuid: 7696be86f3f12754599a6a3029d3561a
   - group: Basics
     name: MotionQuality
     title: Motion Quality
@@ -137,7 +138,7 @@ MonoBehaviour:
       Top lanes: 100 m/s bullets. Bottom lanes: thin ''coins'' (5 cm boxes) at 40
       m/s.'
     order: 7
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/MotionQuality.unity
+    sceneGuid: 79eedfb8de479514e88208e86728ac46
   - group: Basics
     name: AllowedDOFs
     title: Allowed DOFs
@@ -147,7 +148,7 @@ MonoBehaviour:
       bottom row sets body.constraints (RigidbodyConstraints) from a script, which
       maps to the same thing.
     order: 8
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/AllowedDOFs.unity
+    sceneGuid: b0bcdf100b992b546b9ebbd6600d80da
   - group: Basics
     name: KinematicAndRuntimeChanges
     title: Kinematic And Runtime Changes
@@ -159,7 +160,7 @@ MonoBehaviour:
       drops through), a sphere body swaps its child shape for a tall box. A bullet
       switched to LinearCast stops at the wall.'
     order: 9
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/KinematicAndRuntimeChanges.unity
+    sceneGuid: 1ac542e8e3146e44f8d583b9fb920a9c
   - group: Basics
     name: Gyroscopic
     title: Gyroscopic Force
@@ -169,7 +170,7 @@ MonoBehaviour:
       effect), as in real life. Without it (right) Jolt keeps the angular velocity
       constant and the handle never flips.
     order: 10
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/Gyroscopic.unity
+    sceneGuid: a3b14249154b1284d9d06cce11519bee
   - group: Basics
     name: EdgesAndManifolds
     title: Edges And Manifolds
@@ -182,7 +183,7 @@ MonoBehaviour:
       active (right lane) the box can catch on them. Enhanced internal edge removal:
       the same over a floor made of separate box tiles (one static compound).'
     order: 11
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/EdgesAndManifolds.unity
+    sceneGuid: 310b50320e29b8746839ab7f37a2bd84
   - group: Basics
     name: DynamicMesh
     title: Dynamic Mesh
@@ -192,7 +193,7 @@ MonoBehaviour:
       the floor, then boxes land on it. Note: Jolt does not collide two meshes, so
       the floor and the falling bodies are convex shapes.'
     order: 12
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/DynamicMesh.unity
+    sceneGuid: 5783fbc5a1d1acb44b00a4603702fbe6
   - group: Basics
     name: ManyBodies
     title: Many Bodies
@@ -202,7 +203,7 @@ MonoBehaviour:
       asleep: a body sleeps once it has rested for a while, and only bodies touching
       a moving one wake up.'
     order: 13
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/ManyBodies.unity
+    sceneGuid: a699238d31d5c3c45a179a45e88515c8
   - group: Basics
     name: SaveRestoreState
     title: Save And Restore State
@@ -212,7 +213,7 @@ MonoBehaviour:
       jumps back and plays the same 2 seconds again. Jolt is deterministic, so the
       replay ends exactly where the first run did.'
     order: 14
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Basics/Scenes/SaveRestoreState.unity
+    sceneGuid: 36abf3a875e2c044a9d14555a93e66bd
   - group: Shapes
     name: ConvexPrimitives
     title: Convex Primitives
@@ -222,7 +223,7 @@ MonoBehaviour:
       colliders, and a small box lands on each. Front: on a 15 degree ramp the round
       shapes roll away while the grippy box stays put.'
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/ConvexPrimitives.unity
+    sceneGuid: 0f83a56f9c0ce754c97428ab468035ba
   - group: Shapes
     name: ConvexHull
     title: Convex Hull
@@ -233,7 +234,7 @@ MonoBehaviour:
       hull fills the notch, so its ball rests on top; the mesh keeps the notch, so
       its ball drops into it.'
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/ConvexHull.unity
+    sceneGuid: 89c52f6e3a8a84047b08477e20d3f6af
   - group: Shapes
     name: MeshShape
     title: Mesh Shape
@@ -244,7 +245,7 @@ MonoBehaviour:
       Data reports the hit triangle in JoltRaycastHit.triangleIndex (index into Mesh.triangles
       / 3, green rays); the other reports -1 (yellow rays).'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/MeshShape.unity
+    sceneGuid: a46d66fa90ae85f43a308ec698704541
   - group: Shapes
     name: HeightField
     title: Height Field
@@ -255,7 +256,7 @@ MonoBehaviour:
       that rested at the bottom sinks into it while the boxes on the slope stay where
       they are.'
     order: 3
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/HeightField.unity
+    sceneGuid: 42d8bc5d5639dc5479d16fa7edff2029
   - group: Shapes
     name: StaticCompound
     title: Static Compound
@@ -267,7 +268,7 @@ MonoBehaviour:
       Unity colliders under a Rigidbody; and shapes with no body, which become static
       colliders on their own.'
     order: 4
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/StaticCompound.unity
+    sceneGuid: e334fee06abd3ed4984bd95ac54a8d32
   - group: Shapes
     name: MutableCompound
     title: Mutable Compound
@@ -278,7 +279,7 @@ MonoBehaviour:
       and the tile comes back at 4 s. Right: a dynamic body grows from 2 to 6 boxes,
       then loses one; its mass follows.'
     order: 5
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/MutableCompound.unity
+    sceneGuid: ee481538b4eb8e645b3e16adbc59aacf
   - group: Shapes
     name: Decorators
     title: Decorator Shapes
@@ -290,7 +291,7 @@ MonoBehaviour:
       falls straight through it; and decorators can be stacked (OffsetCOM of Scaled
       of RotatedTranslated of a box).'
     order: 6
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/Decorators.unity
+    sceneGuid: d2e421df71ee2f04ea307cc36a16a028
   - group: Shapes
     name: PlaneShape
     title: Plane Shape
@@ -302,7 +303,7 @@ MonoBehaviour:
       normal pointing -X is an endless wall that stops a ball rolling off a ramp.
       Planes are static only.'
     order: 7
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/PlaneShape.unity
+    sceneGuid: d9641d7150ae289479e5c63631bcc5e7
   - group: Shapes
     name: ScaledShapes
     title: Scaled Shapes
@@ -314,7 +315,7 @@ MonoBehaviour:
       way. Front right: the ScaledPhysicsShape decorator, a height field and a triangle
       scaled through their Transform.'
     order: 8
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/ScaledShapes.unity
+    sceneGuid: dcde6f2250a210e429eddb114297de74
   - group: Shapes
     name: DynamicScaledShape
     title: Dynamic Scaled Shape
@@ -330,7 +331,7 @@ MonoBehaviour:
       a body (implicit static collider) grows the same way from transform.localScale
       alone and lifts the box on top.'
     order: 9
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Shapes/Scenes/DynamicScaledShape.unity
+    sceneGuid: 8847fee867241e54a9ae887f331827bd
   - group: Constraints
     name: BasicJoints
     title: Basic Joints
@@ -341,7 +342,7 @@ MonoBehaviour:
       an arm hinged to a post passes through the post when Enable Collision is off
       (the default, like Unity joints) and lands on it when on.'
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/BasicJoints.unity
+    sceneGuid: ba27deb5b43a30545bcc9df4e2ed08d1
   - group: Constraints
     name: Hinge
     title: Hinge
@@ -353,7 +354,7 @@ MonoBehaviour:
       a velocity motor (+90 deg/s), a position motor and a PositionAndVelocity motor
       that follows a moving target.'
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/Hinge.unity
+    sceneGuid: 5b5443388e2e0674fb48f7fca469d792
   - group: Constraints
     name: Slider
     title: Slider
@@ -363,7 +364,7 @@ MonoBehaviour:
       and friction that slips, a velocity motor (+0.4 m/s), a position motor that
       lifts its block 1 m and a PositionAndVelocity motor that follows a moving target.'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/Slider.unity
+    sceneGuid: d15d8084bc25d5d45bc02f6e7cc03ee3
   - group: Constraints
     name: SwingTwist
     title: Swing Twist
@@ -376,7 +377,7 @@ MonoBehaviour:
       +45 / -20 deg twist limits. Friction holds an arm up, and position motors turn
       an arm to a target rotation of 30 deg twist and 25 deg swing.'
     order: 3
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/SwingTwist.unity
+    sceneGuid: 9bfa54c936b78e448b4f5ad50630ddc3
   - group: Constraints
     name: SixDOF
     title: Six DOF
@@ -387,7 +388,7 @@ MonoBehaviour:
       a free ball joint; everything locked; a translation motor that moves its block
       +1.5 m along X; a rotation motor that lifts its arm to -50 deg around X.'
     order: 4
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/SixDOF.unity
+    sceneGuid: edcdcf23438345b4490ecd311d477b8d
   - group: Constraints
     name: PathConstraint
     title: Path Constraint
@@ -398,7 +399,7 @@ MonoBehaviour:
       the cart back and forth. Every cart must stay on its path at the fraction the
       constraint reports.'
     order: 5
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/PathConstraint.unity
+    sceneGuid: 409398476e93049409013b0d49522979
   - group: Constraints
     name: Mechanisms
     title: Mechanisms
@@ -408,7 +409,7 @@ MonoBehaviour:
       and the rack slides +X at 0.39 m/s. Pulleys: a 3 kg box lifts a 1 kg box over
       two pulleys (ratio 1); with ratio 2 a 1 kg box balances a 2 kg box.'
     order: 6
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/Mechanisms.unity
+    sceneGuid: 22c22cd316bec7a4aabcd0e76a51d1e3
   - group: Constraints
     name: Springs
     title: Springs
@@ -418,7 +419,7 @@ MonoBehaviour:
       Stiffness mode, and g / k in Mass Normalized mode, where a 1 kg and a 10 kg
       ball sink the same distance. The readout shows the distance in metres.'
     order: 7
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/Springs.unity
+    sceneGuid: c45e927a21870e240acc619cb4c2ec8c
   - group: Constraints
     name: SolverSettings
     title: Solver Settings
@@ -430,7 +431,7 @@ MonoBehaviour:
       find its way back. Center of mass change: the links of a hinge chain move their
       center of mass every second and the joints must stay attached.'
     order: 8
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/SolverSettings.unity
+    sceneGuid: 0a8999a46afb51243890b2b24baa7639
   - group: Constraints
     name: BreakForce
     title: Break Force
@@ -442,7 +443,7 @@ MonoBehaviour:
       breaks when a growing extra load passes about 200 N. A 5 kg beam welded at
       one end puts 49 N m on its weld: 30 N m breaks, 100 N m holds.'
     order: 9
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Constraints/Scenes/BreakForce.unity
+    sceneGuid: 9eb31b18d7662f1468e8b371ecc28efc
   - group: Characters
     name: RigidCharacterCourse
     title: Rigid Character Course
@@ -452,7 +453,7 @@ MonoBehaviour:
       that the rounded capsule rides over, into three crates they push with their
       body, and onto a block they jump on.'
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/RigidCharacterCourse.unity
+    sceneGuid: 40ad63b0f7eef6348aa888b2e00ff3d5
   - group: Characters
     name: VirtualCharacterCourse
     title: Virtual Character Course
@@ -462,7 +463,7 @@ MonoBehaviour:
       off each step), and standing still on a sliding platform, a spinning disk and
       an elevator, which carry them.'
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/VirtualCharacterCourse.unity
+    sceneGuid: ee4a6981999bae54ba03d3418ec162f8
   - group: Characters
     name: PlanetGravity
     title: Planet Gravity
@@ -473,7 +474,7 @@ MonoBehaviour:
       by hand. The spheres have a gravity factor of 0 and are pulled to the center
       by PlanetGravity, so they settle on the surface all around.'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/PlanetGravity.unity
+    sceneGuid: 266a1dfb37434a647b3337cd9f2fd145
   - group: Characters
     name: CharacterVsCharacter
     title: Character vs Character
@@ -483,7 +484,7 @@ MonoBehaviour:
       a walker pushes an idle character that can be pushed, but not one with Can
       Be Pushed off.
     order: 3
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/CharacterVsCharacter.unity
+    sceneGuid: 717f1e6a0ad1f5f41b3c146292abf612
   - group: Characters
     name: CharacterControllerStyle
     title: CharacterController Style
@@ -496,7 +497,7 @@ MonoBehaviour:
       Mover'' uses SimpleMove(): up a ramp and off the edge, landing with the controller''s
       gravity.'
     order: 4
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Characters/Scenes/CharacterControllerStyle.unity
+    sceneGuid: 90d41d4e1e0f82342a241d16c8301849
   - group: Vehicles
     name: Car
     title: Car
@@ -505,7 +506,7 @@ MonoBehaviour:
       friction model. The autopilot laps the oval, shifting up on the straights,
       braking for the corners and crossing speed bumps.'
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/Car.unity
+    sceneGuid: 13857b7119e1bf5458d3784005466f95
   - group: Vehicles
     name: Motorcycle
     title: Motorcycle
@@ -514,7 +515,7 @@ MonoBehaviour:
       balances the bike and leans it into the turns while the autopilot rides an
       oval. Brakes are eased off while leaning so the bike does not slide out.
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/Motorcycle.unity
+    sceneGuid: b23683a38b02db441aa6ce0f7d12f1a5
   - group: Vehicles
     name: Tank
     title: Tank
@@ -524,7 +525,7 @@ MonoBehaviour:
       drives a square over a log, pivoting at the corners, while the turret and barrel
       (hinges with position motors) sweep. In manual mode they follow the camera.'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/Tank.unity
+    sceneGuid: afc2da6c2cec5e648abc4b2242af87d2
   - group: Vehicles
     name: SixDOFCar
     title: Six DOF Car
@@ -535,7 +536,7 @@ MonoBehaviour:
       by a velocity motor on rotation X. Compare it with the Car scene, which uses
       Jolt''s ray-cast vehicle model.'
     order: 3
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/SixDOFCar.unity
+    sceneGuid: 01117867da773da4e972bdb3b5bd3bf9
   - group: Vehicles
     name: VehicleStress
     title: Vehicle Stress
@@ -544,7 +545,7 @@ MonoBehaviour:
       every other step, and stop testing while asleep (Jolt's VehicleStressTest settings).
       Every car follows its own autopilot route.
     order: 4
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/VehicleStress.unity
+    sceneGuid: f5bc08f0099de5b4eaa4a0b8eb4e174a
   - group: Vehicles
     name: WheelAlignment
     title: Wheel Alignment
@@ -555,7 +556,7 @@ MonoBehaviour:
       so the left and right wheels lean symmetrically, their side forces cancel and
       the cars keep their line.
     order: 5
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Vehicles/Scenes/WheelAlignment.unity
+    sceneGuid: e3b556d4a59175443b847e236a2e3021
   - group: SoftBodies
     name: SoftVsShapes
     title: Soft Body vs Shapes
@@ -566,7 +567,7 @@ MonoBehaviour:
       convex hull and compound. Right: a sphere shot down at 25 m/s (Linear Cast)
       is caught by a cloth instead of tunnelling through it.'
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SoftVsShapes.unity
+    sceneGuid: 659459ee519b3964a8cf6ec6d0587b8f
   - group: SoftBodies
     name: SoftBodyProperties
     title: Soft Body Properties
@@ -578,7 +579,7 @@ MonoBehaviour:
       Vertex radius: two loose cloths rest on the floor at a height equal to their
       vertex radius (0.01 and 0.2).'
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SoftBodyProperties.unity
+    sceneGuid: df4a4648989b6c64782186f1b2983c76
   - group: SoftBodies
     name: PressureBalloons
     title: Pressure Balloons
@@ -588,7 +589,7 @@ MonoBehaviour:
       DOFs: up and down only) rests on a balloon, and a flat balloon is pumped up
       at runtime (SoftPhysicsBody.Pressure) until it lifts its box.'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/PressureBalloons.unity
+    sceneGuid: 5535cce56a3cd4345ba478d590817a42
   - group: SoftBodies
     name: Cloth
     title: Cloth
@@ -599,7 +600,7 @@ MonoBehaviour:
       as it moves. Back right: a curtain pinned at two vertex indices (Pin Mode Explicit)
       hangs from its corners.'
     order: 3
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/Cloth.unity
+    sceneGuid: e54cfb59839007541b37d5e6ab0cbd87
   - group: SoftBodies
     name: UpdatePositionAndForce
     title: Update Position, Force, Sensor
@@ -610,7 +611,7 @@ MonoBehaviour:
       particles) blows one hanging cloth; the other has no wind. Right: a balloon
       falls through a static sensor box, which reports a trigger Enter.'
     order: 4
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/UpdatePositionAndForce.unity
+    sceneGuid: 8d51c93a4a83d8e41b1bc75470fa6e47
   - group: SoftBodies
     name: SoftBodyStress
     title: Soft Body Stress
@@ -621,7 +622,7 @@ MonoBehaviour:
       spheres and throws them off. Over 8600 soft body particles in total: the balloons
       must hold their boxes up and the cloth must hold every sphere.'
     order: 5
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SoftBodyStress.unity
+    sceneGuid: c07b2bd39c928bf488f022f9292cba6e
   - group: SoftBodies
     name: SkinnedCloth
     title: Skinned Cloth
@@ -632,7 +633,7 @@ MonoBehaviour:
       (0 at the sewn top edge, 1 at the hem). The cape lags and swings behind the
       character and collides with the kinematic torso.'
     order: 6
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SkinnedCloth.unity
+    sceneGuid: 37dbe3d37f38e8444b33f6322cd99d1f
   - group: SoftBodies
     name: SoftBodyContacts
     title: Soft Body Contacts
@@ -644,7 +645,7 @@ MonoBehaviour:
       event (worker thread) so nothing touches. Red rays: particle contacts from
       SoftPhysicsBody.Contacts, read on the main thread in ContactsUpdated.'
     order: 7
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/SoftBodyContacts.unity
+    sceneGuid: 18536aaf1d3e2b846918a88f5b9f19ba
   - group: SoftBodies
     name: LRA
     title: Long Range Attachments
@@ -654,7 +655,7 @@ MonoBehaviour:
       its rest distance of the pinned edge (Lra Type, Lra Max Distance Multiplier),
       so those cloths hang at their real length.
     order: 8
-    scenePath: Assets/Plugins/JoltPhysics/Examples/SoftBodies/Scenes/LRA.unity
+    sceneGuid: 5d2f6d17e89de0f4388d045ea6e34562
   - group: Hair
     name: HairOnSphere
     title: Hair on a Moving Sphere
@@ -665,7 +666,7 @@ MonoBehaviour:
       with Convex Hull shapes only, so the heads use ConvexHullPhysicsShape (a sphere
       or box shape would be ignored). Hair runs on Jolt''s CPU compute backend.'
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Hair/Scenes/HairOnSphere.unity
+    sceneGuid: d5be422103baa794a9fa9c3b958a58fd
   - group: Hair
     name: HairFromMesh
     title: Hair from a Mesh
@@ -675,7 +676,7 @@ MonoBehaviour:
       grown from every vertex of a small sphere swings on a stick. Jolt 5.7 hair
       collides with Convex Hull shapes only, so the roller and the ball use ConvexHullPhysicsShape.'
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Hair/Scenes/HairFromMesh.unity
+    sceneGuid: 68467a3f88a091548ba2412d562ca4f5
   - group: Hair
     name: HairGuideCurves
     title: Hair Guide Curves
@@ -685,7 +686,7 @@ MonoBehaviour:
       below and drape around it. The ball is a ConvexHullPhysicsShape without a body
       (a static collider): Jolt 5.7 hair collides with Convex Hull shapes only.'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Hair/Scenes/HairGuideCurves.unity
+    sceneGuid: ea6a3e497cd77ae4186d7aabbd5c3b69
   - group: Ragdolls
     name: RagdollDrop
     title: Ragdoll Drop
@@ -696,7 +697,7 @@ MonoBehaviour:
       one head first. They tumble down and come to rest without their joints pulling
       apart.'
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Ragdolls/Scenes/RagdollDrop.unity
+    sceneGuid: 140081292016a204ba13f886f6ec2b17
   - group: Ragdolls
     name: RagdollPile
     title: Ragdoll Pile
@@ -706,7 +707,7 @@ MonoBehaviour:
       ragdoll and on between ragdolls (every ragdoll gets its own collision group;
       ragdolls that share a group ID do not collide with each other).'
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Ragdolls/Scenes/RagdollPile.unity
+    sceneGuid: 480f668c483b473469ee545894058fb2
   - group: Ragdolls
     name: AnimatedRagdoll
     title: Animated Ragdoll
@@ -719,7 +720,7 @@ MonoBehaviour:
       s). The grey figure beside each one plays the same animation without physics,
       as the target.'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Ragdolls/Scenes/AnimatedRagdoll.unity
+    sceneGuid: 319b2efccd6f0c74cbd3ece14bbb1b01
   - group: Queries
     name: RayAndShapeCasts
     title: Ray and Shape Casts
@@ -740,7 +741,7 @@ MonoBehaviour:
       Front: the ignore lists
       work on static colliders (shapes without a body) too, directly or under a parent.'
     order: 0
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/RayAndShapeCasts.unity
+    sceneGuid: 40a5d4c6ab755fb46b77d828a3de69ae
   - group: Queries
     name: Overlaps
     title: Overlaps
@@ -752,7 +753,7 @@ MonoBehaviour:
       the two it touches. The cylinder uses PhysicsTrace.OverlapCylinder(...).RunAll.
       Turn on gizmos to see the query volumes.'
     order: 1
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/Overlaps.unity
+    sceneGuid: d1f0c3948279080458f284163671c644
   - group: Queries
     name: SensorsAndTriggers
     title: Sensors and Triggers
@@ -767,7 +768,7 @@ MonoBehaviour:
       sensors sweep over static pegs; only the one with Collide Kinematic Vs Non
       Dynamic on detects them.'
     order: 2
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/SensorsAndTriggers.unity
+    sceneGuid: 3056b7f5d67e93e4a95f6cfa23335f3f
   - group: Queries
     name: CollisionEvents
     title: Collision Events
@@ -782,7 +783,7 @@ MonoBehaviour:
       touches the floor with 4 contact points and gets Stay every step until it falls
       asleep.'
     order: 3
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/CollisionEvents.unity
+    sceneGuid: d74ef66ad15d2e2408957d76108b095b
   - group: Queries
     name: LayersAndFiltering
     title: Layers and Filtering
@@ -798,7 +799,7 @@ MonoBehaviour:
       one (enableCollision on) lands on it. 5: a collision group with a GroupFilterTable
       lets the left box fall through the plank while the right box lands on it.'
     order: 4
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/LayersAndFiltering.unity
+    sceneGuid: 9dd4392d6aeaa3245a1be335899f9472
   - group: Queries
     name: PhysicsMaterials
     title: Physics Materials
@@ -818,7 +819,7 @@ MonoBehaviour:
       Right: one mesh with a material per submesh: the box on the
       ice half slides, the one on the rubber half stays.'
     order: 5
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/PhysicsMaterials.unity
+    sceneGuid: 5e5af62c533a9cb4a8569ada59a7ae86
   - group: Queries
     name: WaterBuoyancy
     title: Water and Buoyancy
@@ -832,7 +833,7 @@ MonoBehaviour:
       with 0.4 and sinks. Right: a river whose current (fluid velocity) carries the
       balls along.'
     order: 6
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/WaterBuoyancy.unity
+    sceneGuid: b23b9e7de4a2fe646a9a2752b97b702f
   - group: Queries
     name: ContactModification
     title: Contact Modification
@@ -848,7 +849,7 @@ MonoBehaviour:
       ContactMassScale makes the left ball 10x heavier in that contact. Bottom: it
       makes the right ball immovable for that contact, like a wall.'
     order: 7
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/ContactModification.unity
+    sceneGuid: c238ee59d29b16b4bbee100e257186f7
   - group: Queries
     name: QueryFiltering
     title: Query Filtering
@@ -869,4 +870,4 @@ MonoBehaviour:
       4: WithShapeFilter on static colliders (shapes without a body):
       the ray passes the glass window.'
     order: 8
-    scenePath: Assets/Plugins/JoltPhysics/Examples/Queries/Scenes/QueryFiltering.unity
+    sceneGuid: fcb0d328cb46c6f44a4ee0516c6f7f49

@@ -13,8 +13,8 @@ Pick one of these routes. [Installation](Documentation~/installation.md) has eve
 package and importing the samples. The first three install Burst, Collections and Mathematics for you.
 
 - **Git URL.** Open Window > Package Manager, click + and choose Install package from git URL, then enter
-  `https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.0`.
-- **Tarball.** Download `com.blackout.joltphysics-1.0.0.tgz` from
+  `https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.1`.
+- **Tarball.** Download `com.blackout.joltphysics-1.0.1.tgz` from
   [Releases](https://github.com/k1lly0u/JoltPhysicsUnity/releases), then choose + > Install package from tarball in
   the Package Manager.
 - **OpenUPM.** Run `openupm add com.blackout.joltphysics` in the project folder, or add the scoped registry

@@ -12,7 +12,9 @@ namespace Jolt.Physics.Examples.Editor
     /// project. This matters after importing samples from the Package Manager, which puts the scenes in new folders.
     /// Example scenes are recognised by their <see cref="ExampleScene"/> component and the menu scene by its
     /// <see cref="ExampleMenu"/> component. Known scenes keep their title, description and order. A scene the registry
-    /// does not know is added under its folder's group.
+    /// does not know is added under its folder's group. Only a registry under Assets is ever changed, such as the copy an
+    /// imported Common sample brings. The one inside the package is left alone, because a package from a git URL, a
+    /// tarball or a registry is read-only and one from a local folder is shared with the project it comes from.
     /// </summary>
     public static class ExampleRegistryEditor
     {
@@ -37,9 +39,13 @@ namespace Jolt.Physics.Examples.Editor
                 return;
             }
 
-            Refresh(registry);
+            if (!CanWrite(registry))
+                Debug.Log($"[Jolt Examples] {AssetDatabase.GetAssetPath(registry)} is inside a package and is not changed.");
+            else
+                Refresh(registry);
+
             Debug.Log($"[Jolt Examples] Example menu lists {registry.AvailableScenes().Count} scene(s); menu scene: " +
-                      $"{(string.IsNullOrEmpty(registry.menuScenePath) ? "none" : registry.menuScenePath)}.");
+                      $"{(string.IsNullOrEmpty(registry.MenuScenePath) ? "none" : registry.MenuScenePath)}.");
         }
 
         #endregion
@@ -47,24 +53,35 @@ namespace Jolt.Physics.Examples.Editor
         #region Registry
 
         /// <summary>
-        /// Returns the registry asset, preferring the one in a Resources folder named <see cref="ExampleRegistry.ResourceName"/>.
+        /// Returns the registry asset, preferring the one in a Resources folder named <see cref="ExampleRegistry.ResourceName"/>
+        /// and, of those, one that <see cref="CanWrite(string)"/> allows to change.
         /// </summary>
         public static ExampleRegistry Find()
         {
             string[] paths = AssetDatabase.FindAssets("t:" + nameof(ExampleRegistry)).Select(AssetDatabase.GUIDToAssetPath).ToArray();
-            string best = paths.FirstOrDefault(p => p.Contains("/Resources/") && Path.GetFileNameWithoutExtension(p) == ExampleRegistry.ResourceName)
+            string best = paths.Where(p => p.Contains("/Resources/") && Path.GetFileNameWithoutExtension(p) == ExampleRegistry.ResourceName)
+                              .OrderBy(p => CanWrite(p) ? 0 : 1)
+                              .FirstOrDefault()
                           ?? paths.FirstOrDefault();
 
             return best != null ? AssetDatabase.LoadAssetAtPath<ExampleRegistry>(best) : null;
         }
 
+        /// <summary>True when the registry at <paramref name="assetPath"/> may be changed, which is when it is under Assets.</summary>
+        public static bool CanWrite(string assetPath) => !string.IsNullOrEmpty(assetPath) && assetPath.StartsWith("Assets/", StringComparison.Ordinal);
+
+        /// <summary>True when <paramref name="registry"/> may be changed, which is when it is under Assets.</summary>
+        public static bool CanWrite(ExampleRegistry registry) => registry && CanWrite(AssetDatabase.GetAssetPath(registry));
+
         /// <summary>
-        /// Updates the scene paths of <paramref name="registry"/> from the scenes in the project and saves it when
-        /// something changed. Returns true when it changed.
+        /// Points the scene GUIDs of <paramref name="registry"/> at the example scenes in the project and saves it when
+        /// something changed. A scene that is not in the project keeps its GUID, so it shows up again once its sample is
+        /// imported. Does nothing to a registry that <see cref="CanWrite(ExampleRegistry)"/> does not allow to change.
+        /// Returns true when it changed.
         /// </summary>
         public static bool Refresh(ExampleRegistry registry, bool save = true)
         {
-            if (!registry)
+            if (!CanWrite(registry))
                 return false;
 
             string before = JsonUtility.ToJson(registry);
@@ -89,7 +106,7 @@ namespace Jolt.Physics.Examples.Editor
                 SceneKind kind = Classify(path, exampleGuid, menuGuid, testBenchGuid, known);
                 if (kind == SceneKind.Menu)
                 {
-                    if (menu == null || path == registry.menuScenePath)
+                    if (menu == null || path == registry.MenuScenePath)
                         menu = path;
 
                     continue;
@@ -117,15 +134,18 @@ namespace Jolt.Physics.Examples.Editor
                         registry.groups.Add(new ExampleGroupInfo { name = info.group, title = info.group, description = "" });
                 }
 
-                if (!found.ContainsKey(info) || path == info.scenePath)
+                if (!found.ContainsKey(info) || path == info.ScenePath)
                     found[info] = path;
             }
 
-            foreach (ExampleSceneInfo s in registry.scenes)
-                if (s != null)
-                    s.scenePath = found.TryGetValue(s, out string p) ? p : "";
+            foreach (KeyValuePair<ExampleSceneInfo, string> pair in found)
+                pair.Key.sceneGuid = AssetDatabase.AssetPathToGUID(pair.Value);
 
-            registry.menuScenePath = menu ?? "";
+            if (menu != null)
+            {
+                registry.menuSceneGuid = AssetDatabase.AssetPathToGUID(menu);
+                registry.menuSceneName = Path.GetFileNameWithoutExtension(menu);
+            }
 
             if (JsonUtility.ToJson(registry) == before)
                 return false;
@@ -185,7 +205,7 @@ namespace Jolt.Physics.Examples.Editor
             if (candidates.Count == 0)
                 return null;
 
-            ExampleSceneInfo current = candidates.FirstOrDefault(s => s.scenePath == path);
+            ExampleSceneInfo current = candidates.FirstOrDefault(s => s.ScenePath == path);
             if (current != null)
                 return current;
 
@@ -271,12 +291,12 @@ namespace Jolt.Physics.Examples.Editor
             Refresh(registry);
 
             List<string> ours = new List<string>();
-            if (!string.IsNullOrEmpty(registry.menuScenePath))
-                ours.Add(registry.menuScenePath);
+            if (registry.HasMenu)
+                ours.Add(registry.MenuScenePath);
             else
                 Debug.LogWarning("[Jolt Examples] The example menu scene is not in the project; adding the example scenes only.");
 
-            ours.AddRange(registry.AvailableScenes().Select(s => s.scenePath));
+            ours.AddRange(registry.AvailableScenes().Select(s => s.ScenePath));
 
             HashSet<string> set = new HashSet<string>(ours, StringComparer.Ordinal);
             List<EditorBuildSettingsScene> scenes = ours.Select(p => new EditorBuildSettingsScene(p, true)).ToList();
@@ -284,7 +304,7 @@ namespace Jolt.Physics.Examples.Editor
             EditorBuildSettings.scenes = scenes.ToArray();
 
             Debug.Log($"[Jolt Examples] Build Settings: {ours.Count} example scene(s) added at the top" +
-                      $"{(string.IsNullOrEmpty(registry.menuScenePath) ? "" : ", the menu first")}; {scenes.Count - ours.Count} other scene(s) kept after them.");
+                      $"{(registry.HasMenu ? ", the menu first" : "")}; {scenes.Count - ours.Count} other scene(s) kept after them.");
         }
 
         #endregion

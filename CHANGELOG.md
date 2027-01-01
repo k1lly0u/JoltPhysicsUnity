@@ -7,6 +7,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2027-01-01
+
+### Fixed
+
+- The Windows arm64 libraries are built with Jolt's floating point exceptions off, so a NaN can no longer crash the
+  Editor or the player.
+- The macOS, iOS and Windows arm64 libraries attach IL2CPP worker threads once, so contact and filter callbacks make
+  no garbage on worker threads.
+- The example menu registry stores scenes by GUID, so it reads the same wherever the package is installed. The Editor
+  only updates a registry under Assets and never writes into an installed package.
+
 ## [1.0.0] - 2026-12-24
 
 First release, built on Jolt Physics 5.7.0.
@@ -87,5 +98,6 @@ First release, built on Jolt Physics 5.7.0.
 - The macOS, iOS and Windows arm64 libraries do not yet attach IL2CPP worker threads once, so contact and filter
   callbacks there still make a little garbage on worker threads. The next native build adds it.
 
-[Unreleased]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/k1lly0u/JoltPhysicsUnity/releases/tag/v1.0.0

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Jolt.Physics.Examples
 {
@@ -27,9 +29,19 @@ namespace Jolt.Physics.Examples
         [Tooltip("Sort order inside the group.")]
         public int order;
 
-        /// <summary>Project path of the scene. Empty when the scene is not in the project.</summary>
-        [Tooltip("Project path of the scene, e.g. \"Assets/.../Basics/Scenes/HelloWorld.unity\". Empty when the scene is not in the project.")]
-        public string scenePath;
+        /// <summary>
+        /// GUID of the scene asset. The Editor finds the scene by it, wherever the package or the imported sample sits.
+        /// Empty when the scene was never in the project.
+        /// </summary>
+        [Tooltip("GUID of the scene asset. The Editor finds the scene by it, wherever the package or sample sits.")]
+        public string sceneGuid;
+
+        /// <summary>
+        /// Where the scene is now, as a path that <see cref="ExampleNavigation.Load(string, UnityEngine.SceneManagement.LoadSceneMode)"/>
+        /// takes. In the Editor it is the project path of <see cref="sceneGuid"/>. In a player it is the build scene
+        /// with this <see cref="name"/>, found by <see cref="ExampleRegistry.FindBuildScene"/>. Empty when there is none.
+        /// </summary>
+        public string ScenePath => ExampleRegistry.ResolveScene(sceneGuid, name, group);
 
         /// <summary>Unique id made of the group and the scene name, for example Basics/HelloWorld.</summary>
         public string Id => $"{group}/{name}";
@@ -57,7 +69,8 @@ namespace Jolt.Physics.Examples
     /// The list of example scenes the <see cref="ExampleMenu"/> shows and the HUD's Menu button goes back to. It lives
     /// in a Resources folder under <see cref="ResourceName"/> so every scene and player build can find it. It is
     /// generated. The Jolt > Examples build menus write it, and in a project with imported samples an editor script
-    /// keeps its scene paths in step with the scenes that are present.
+    /// keeps it in step with the scenes that are present. It stores scene GUIDs and names rather than paths, so it reads
+    /// the same wherever the package is installed.
     /// </summary>
     [CreateAssetMenu(menuName = "Jolt/Examples/Example Registry", fileName = ResourceName)]
     public sealed class ExampleRegistry : ScriptableObject
@@ -65,9 +78,16 @@ namespace Jolt.Physics.Examples
         /// <summary>Name of the registry asset in a Resources folder.</summary>
         public const string ResourceName = "JoltExampleRegistry";
 
-        /// <summary>Project path of the menu scene. Empty when it is not in the project.</summary>
-        [Tooltip("Project path of the menu scene. Empty when it is not in the project.")]
-        public string menuScenePath;
+        /// <summary>GUID of the menu scene asset. Empty when the menu scene was never in the project.</summary>
+        [Tooltip("GUID of the menu scene asset. Empty when the menu scene was never in the project.")]
+        public string menuSceneGuid;
+
+        /// <summary>File name of the menu scene without its extension. A player finds the menu among the build scenes by it.</summary>
+        [Tooltip("File name of the menu scene without its extension. A player finds the menu among the build scenes by it.")]
+        public string menuSceneName;
+
+        /// <summary>Where the menu scene is now, found the same way as <see cref="ExampleSceneInfo.ScenePath"/>. Empty when there is none.</summary>
+        public string MenuScenePath => ResolveScene(menuSceneGuid, menuSceneName, null);
 
         /// <summary>The groups in display order.</summary>
         [Tooltip("Groups in display order.")]
@@ -105,14 +125,14 @@ namespace Jolt.Physics.Examples
         }
 
         /// <summary>True when the menu scene is in the project in the Editor, or in the build in a player.</summary>
-        public bool HasMenu => ExampleNavigation.CanLoad(menuScenePath);
+        public bool HasMenu => ExampleNavigation.CanLoad(MenuScenePath);
 
         /// <summary>The examples that can be loaded, grouped in <see cref="groups"/> order, then by order and name.</summary>
         public List<ExampleSceneInfo> AvailableScenes()
         {
             List<ExampleSceneInfo> list = new List<ExampleSceneInfo>();
             foreach (ExampleSceneInfo s in scenes)
-                if (s != null && ExampleNavigation.CanLoad(s.scenePath))
+                if (s != null && ExampleNavigation.CanLoad(s.ScenePath))
                     list.Add(s);
 
             list.Sort(Compare);
@@ -158,6 +178,45 @@ namespace Jolt.Physics.Examples
                 c = a.order.CompareTo(b.order);
 
             return c != 0 ? c : string.CompareOrdinal(a.name, b.name);
+        }
+
+        /// <summary>
+        /// Returns the path of a scene in the build whose file name is <paramref name="name"/>, or an empty string when
+        /// the build has none. When several build scenes share the name, the one inside a folder named after
+        /// <paramref name="group"/> or its title wins, since imported samples sit in folders named after the title.
+        /// </summary>
+        public static string FindBuildScene(string name, string group)
+        {
+            if (string.IsNullOrEmpty(name))
+                return "";
+
+            string title = group != null && Instance ? Instance.GroupTitle(group) : group;
+            string first = null;
+            for (int i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
+            {
+                string path = SceneUtility.GetScenePathByBuildIndex(i);
+                if (!string.Equals(Path.GetFileNameWithoutExtension(path), name, StringComparison.Ordinal))
+                    continue;
+
+                if (group == null || InFolder(path, group) || InFolder(path, title))
+                    return path;
+
+                first ??= path;
+            }
+
+            return first ?? "";
+        }
+
+        private static bool InFolder(string path, string folder) => !string.IsNullOrEmpty(folder) && path.Contains("/" + folder + "/", StringComparison.Ordinal);
+
+        // The Editor knows every scene in the project by GUID. A player has only the build scenes, which it knows by path.
+        internal static string ResolveScene(string guid, string name, string group)
+        {
+#if UNITY_EDITOR
+            return string.IsNullOrEmpty(guid) ? "" : UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
+#else
+            return FindBuildScene(name, group);
+#endif
         }
 
         /// <summary>The text up to the first full stop that ends a sentence, which is ". " before a capital letter or digit.</summary>
