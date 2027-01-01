@@ -1,10 +1,12 @@
-# Jolt Physics for Unity
+﻿# Jolt Physics for Unity
 
 [![Unity 6000.3+](https://img.shields.io/badge/Unity-6000.3%2B-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![Jolt Physics 5.7.0](https://img.shields.io/badge/Jolt%20Physics-5.7.0-orange)](https://github.com/jrouwe/JoltPhysics)
 [![Release](https://img.shields.io/github/v/release/k1lly0u/JoltPhysicsUnity)](https://github.com/k1lly0u/JoltPhysicsUnity/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![Docs](https://img.shields.io/badge/docs-online-brightgreen)](https://k1lly0u.github.io/JoltPhysicsUnityDocs/)
+
+![Dozens of vehicles driving over a height field terrain](https://k1lly0u.github.io/JoltPhysicsUnityDocs/images/readme/hero.png)
 
 [Jolt Physics](https://github.com/jrouwe/JoltPhysics) is the fast, multi-threaded physics engine behind Horizon
 Forbidden West and Death Stranding 2. This package brings it to Unity as plain MonoBehaviour components that work the
@@ -20,6 +22,13 @@ precision for very large worlds.
 **[Quick start](#quick-start)** |
 **[Coming from PhysX](https://k1lly0u.github.io/JoltPhysicsUnityDocs/manual/physx-to-jolt.html)** |
 **[Changelog](CHANGELOG.md)**
+
+| | | |
+|---|---|---|
+| ![A pile of ragdolls](https://k1lly0u.github.io/JoltPhysicsUnityDocs/images/readme/ragdoll-pile.png) | ![Cloth draped over shapes](https://k1lly0u.github.io/JoltPhysicsUnityDocs/images/readme/cloth.png) | ![Soft bodies and boxes in a bin](https://k1lly0u.github.io/JoltPhysicsUnityDocs/images/readme/soft-bodies.png) |
+| Ragdolls | Cloth | Soft bodies |
+| ![A box wall and pyramid mid collapse](https://k1lly0u.github.io/JoltPhysicsUnityDocs/images/readme/stacking.png) | ![Shapes pouring through a funnel](https://k1lly0u.github.io/JoltPhysicsUnityDocs/images/readme/funnels.png) | ![Pressure balloons with different pressures](https://k1lly0u.github.io/JoltPhysicsUnityDocs/images/readme/pressure-balloons.png) |
+| Stacking | Funnels | Pressure balloons |
 
 ## Why use it
 
