@@ -7,6 +7,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.2] - 2027-01-01
+
+### Changed
+
+- The Jolt menu moved to Tools > Jolt (Examples, Ragdoll and Soft Body Primitives), next to the PhysX converter.
+  The Asset Store only allows menus under Unity's own top menus.
+
+### Fixed
+
+- The .unitypackage lists Burst, Collections and Mathematics, so Unity installs them when it is imported into a
+  fresh project.
+- Some generated math scripts mixed two kinds of line breaks. They now use one.
+
 ## [1.0.1] - 2027-01-01
 
 ### Fixed
@@ -98,6 +111,7 @@ First release, built on Jolt Physics 5.7.0.
 - The macOS, iOS and Windows arm64 libraries do not yet attach IL2CPP worker threads once, so contact and filter
   callbacks there still make a little garbage on worker threads. The next native build adds it.
 
-[Unreleased]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/k1lly0u/JoltPhysicsUnity/releases/tag/v1.0.0

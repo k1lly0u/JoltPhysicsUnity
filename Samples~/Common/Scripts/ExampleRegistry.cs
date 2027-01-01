@@ -68,7 +68,7 @@ namespace Jolt.Physics.Examples
     /// <summary>
     /// The list of example scenes the <see cref="ExampleMenu"/> shows and the HUD's Menu button goes back to. It lives
     /// in a Resources folder under <see cref="ResourceName"/> so every scene and player build can find it. It is
-    /// generated. The Jolt > Examples build menus write it, and in a project with imported samples an editor script
+    /// generated. The Tools > Jolt > Examples build menus write it, and in a project with imported samples an editor script
     /// keeps it in step with the scenes that are present. It stores scene GUIDs and names rather than paths, so it reads
     /// the same wherever the package is installed.
     /// </summary>

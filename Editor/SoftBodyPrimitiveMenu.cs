@@ -13,7 +13,7 @@ namespace Jolt.Physics.Editor
     /// </summary>
     internal static class SoftBodyPrimitiveMenu
     {
-        private const string MenuRoot = "Jolt/Soft Body Primitives/";
+        private const string MenuRoot = "Tools/Jolt/Soft Body Primitives/";
 
         [MenuItem(MenuRoot + "Plane (16×16)", priority = 10)]
         private static void CreatePlane(MenuCommand menuCommand)

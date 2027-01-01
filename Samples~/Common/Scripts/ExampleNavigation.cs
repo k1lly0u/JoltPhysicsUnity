@@ -5,7 +5,7 @@ namespace Jolt.Physics.Examples
 {
     /// <summary>
     /// Loads example scenes and the <see cref="ExampleMenu"/> scene by project path. In the Editor this works for any
-    /// scene in the project without Build Settings. In a player the scene must be in the build, which Jolt > Examples >
+    /// scene in the project without Build Settings. In a player the scene must be in the build, which Tools > Jolt > Examples >
     /// Add Example Scenes To Build Settings takes care of. Loading replaces the current scene. Its bodies leave the Jolt
     /// world as it unloads, and the next scene's Jolt component starts a fresh world.
     /// </summary>
@@ -67,7 +67,7 @@ namespace Jolt.Physics.Examples
             if (!CanLoad(scenePath))
             {
                 Debug.LogWarning($"[Jolt Examples] Cannot load '{scenePath}': it is not in the project or not in the build " +
-                                 "(Jolt > Examples > Add Example Scenes To Build Settings).");
+                                 "(Tools > Jolt > Examples > Add Example Scenes To Build Settings).");
 
                 return null;
             }

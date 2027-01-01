@@ -1146,7 +1146,7 @@ namespace Jolt.Physics.Editor
                 Add(f, "ConstantForce", "-", ConversionStatus.Unsupported, "Call RigidPhysicsBody.AddForce from a script's FixedUpdate.");
 
             foreach (Cloth c in Collect<Cloth>(roots))
-                Add(c, "Cloth", "-", ConversionStatus.Unsupported, "Use a Soft Body (menu Jolt > Soft Body Primitives > Cloth).");
+                Add(c, "Cloth", "-", ConversionStatus.Unsupported, "Use a Soft Body (menu Tools > Jolt > Soft Body Primitives > Cloth).");
         }
 
         private void HandlePhysXComponents(List<Joint> joints, List<Collider> colliders, List<Rigidbody> bodies)

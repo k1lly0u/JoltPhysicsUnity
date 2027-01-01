@@ -118,7 +118,7 @@ namespace Jolt.Physics.Editor
                 throw new ArgumentException("Hips, chest (or spine), head and both upper/lower legs are required.");
 
             if (b.hips.GetComponentInParent<PhysicsRagdoll>() || b.hips.GetComponentInChildren<PhysicsRagdollPart>())
-                throw new InvalidOperationException($"'{b.hips.name}' already has ragdoll parts. Remove them first (Jolt/Ragdoll/Remove Ragdoll).");
+                throw new InvalidOperationException($"'{b.hips.name}' already has ragdoll parts. Remove them first (Tools > Jolt > Ragdoll > Remove Ragdoll).");
 
             Vector3 R = characterRoot.right, U = characterRoot.up, F = characterRoot.forward;
             Quaternion frame = characterRoot.rotation;
@@ -416,7 +416,7 @@ namespace Jolt.Physics.Editor
         #region Menu
 
         [MenuItem("GameObject/Jolt/Ragdoll/Create Ragdoll From Humanoid", false, 20)]
-        [MenuItem("Jolt/Ragdoll/Create Ragdoll From Humanoid")]
+        [MenuItem("Tools/Jolt/Ragdoll/Create Ragdoll From Humanoid")]
         private static void CreateFromSelection()
         {
             Animator animator = Selection.activeGameObject ? Selection.activeGameObject.GetComponentInParent<Animator>() : null;
@@ -437,7 +437,7 @@ namespace Jolt.Physics.Editor
             }
         }
 
-        [MenuItem("Jolt/Ragdoll/Remove Ragdoll")]
+        [MenuItem("Tools/Jolt/Ragdoll/Remove Ragdoll")]
         private static void RemoveFromSelection()
         {
             if (Selection.activeTransform)

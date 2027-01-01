@@ -225,7 +225,7 @@ namespace Jolt.Physics.Examples
             GUI.Box(new Rect(view.x, view.y, view.width, 96f), GUIContent.none, _card);
             GUI.Label(new Rect(view.x + 16f, view.y + 12f, view.width - 32f, 80f),
                 "No example scenes found.\nImport the example groups from Window > Package Manager > Jolt Physics for Unity > Samples " +
-                "(Common first), or in the package repository build them with Jolt > Examples > Build All.", _groupText);
+                "(Common first), or in the package repository build them with Tools > Jolt > Examples > Build All.", _groupText);
         }
 
         private void DrawList(Rect view)

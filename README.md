@@ -1,4 +1,4 @@
-﻿# Jolt Physics for Unity
+# Jolt Physics for Unity
 
 [![Unity 6000.3+](https://img.shields.io/badge/Unity-6000.3%2B-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![Jolt Physics 5.7.0](https://img.shields.io/badge/Jolt%20Physics-5.7.0-orange)](https://github.com/jrouwe/JoltPhysics)
@@ -70,10 +70,10 @@ Requires **Unity 6000.3** or later. Burst, Collections and Mathematics are insta
 **Git URL (recommended).** Open Window > Package Manager, click **+**, choose **Install package from git URL** and enter
 
 ```
-https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.1
+https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.2
 ```
 
-**Tarball.** Download `com.blackout.joltphysics-1.0.1.tgz` from
+**Tarball.** Download `com.blackout.joltphysics-1.0.2.tgz` from
 [Releases](https://github.com/k1lly0u/JoltPhysicsUnity/releases) and choose **+ > Install package from tarball**.
 
 **OpenUPM** and the **Unity Asset Store** are coming soon.

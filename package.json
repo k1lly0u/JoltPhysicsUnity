@@ -1,7 +1,7 @@
 {
   "name": "com.blackout.joltphysics",
   "displayName": "Jolt Physics for Unity",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "unity": "6000.3",
   "description": "Jolt Physics 5.7.0 for Unity: rigid bodies, shapes, constraints, characters, vehicles, ragdolls and soft bodies through MonoBehaviour components, with native libraries for Windows, macOS, Linux, Android and iOS.",

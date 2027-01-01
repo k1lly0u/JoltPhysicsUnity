@@ -19,7 +19,7 @@ namespace Jolt.Physics.Examples.Editor
     public static class ExampleRegistryEditor
     {
         /// <summary>Menu path that the example menu items sit under.</summary>
-        public const string MenuRoot = "Jolt/Examples/";
+        public const string MenuRoot = "Tools/Jolt/Examples/";
 
         /// <summary>File name of the menu scene without its extension.</summary>
         public const string MenuSceneName = "ExampleMenu";

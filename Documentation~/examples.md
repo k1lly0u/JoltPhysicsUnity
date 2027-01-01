@@ -24,10 +24,10 @@ and End, and press Enter. In an example, Esc or the **< Menu** button at the top
 menu. When the panel is hidden with H, the Menu button stays as a small button. Each switch replaces the scene, and the
 next scene starts a fresh physics world.
 
-The menu updates its list by itself when you import, move or delete sample scenes. Jolt > Examples > Refresh Example
+The menu updates its list by itself when you import, move or delete sample scenes. Tools > Jolt > Examples > Refresh Example
 Menu does it by hand. Each example scene can also be opened and played on its own.
 
-For a player build, run Jolt > Examples > Add Example Scenes To Build Settings. It puts the menu first and the example
+For a player build, run Tools > Jolt > Examples > Add Example Scenes To Build Settings. It puts the menu first and the example
 scenes after it, and keeps the scenes already listed.
 
 ### Controls

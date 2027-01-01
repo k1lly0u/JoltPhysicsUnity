@@ -26,7 +26,7 @@
 
 - `PhysicsRagdoll` on the root and a `PhysicsRagdollPart` with a shape on each bone; each part becomes its own
   body. A part's parent is the nearest ancestor with a part.
-- Jolt > Ragdoll > Create Ragdoll From Humanoid (also under GameObject > Jolt) builds the parts for a humanoid
+- Tools > Jolt > Ragdoll > Create Ragdoll From Humanoid (also under GameObject > Jolt) builds the parts for a humanoid
   Animator: capsule limbs, box pelvis and chest, sphere head, swing-twist joints with human limits.
 - Follow Animation drives the bodies toward the animated pose (Kinematic or Motors) and blends the visual pose
   between animation and physics. `GoLimp()` falls over, `BlendToAnimation()` recovers. Use the Animator's Normal
@@ -44,7 +44,7 @@
 - Pin vertices by vertex color alpha, boxes or indices; a Pin Anchor makes the pinned vertices follow a Transform.
   With a Skin Source (an animated SkinnedMeshRenderer) each vertex stays within Skin Max Distance of the skinned pose.
 - Contacts with rigid bodies are sent as the usual `OnJolt...` messages and the `ContactsUpdated` event.
-- Jolt > Soft Body Primitives creates a plane, box, sphere, cylinder, torus, pinned cloth or pressure balloon.
+- Tools > Jolt > Soft Body Primitives creates a plane, box, sphere, cylinder, torus, pinned cloth or pressure balloon.
 
 ## Hair
 
