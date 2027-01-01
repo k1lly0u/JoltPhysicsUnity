@@ -3,6 +3,7 @@
 [![Unity 6000.3+](https://img.shields.io/badge/Unity-6000.3%2B-black?logo=unity)](https://unity.com/releases/editor/archive)
 [![Jolt Physics 5.7.0](https://img.shields.io/badge/Jolt%20Physics-5.7.0-orange)](https://github.com/jrouwe/JoltPhysics)
 [![Release](https://img.shields.io/github/v/release/k1lly0u/JoltPhysicsUnity)](https://github.com/k1lly0u/JoltPhysicsUnity/releases)
+[![openupm](https://img.shields.io/npm/v/com.blackout.joltphysics?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/com.blackout.joltphysics/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE.md)
 [![Docs](https://img.shields.io/badge/docs-online-brightgreen)](https://k1lly0u.github.io/JoltPhysicsUnityDocs/)
 
@@ -76,7 +77,13 @@ https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.2
 **Tarball.** Download `com.blackout.joltphysics-1.0.2.tgz` from
 [Releases](https://github.com/k1lly0u/JoltPhysicsUnity/releases) and choose **+ > Install package from tarball**.
 
-**OpenUPM** and the **Unity Asset Store** are coming soon.
+**OpenUPM.** With the [openupm command line tool](https://openupm.com/docs/getting-started-cli.html), run this in your project folder:
+
+```
+openupm add com.blackout.joltphysics
+```
+
+The **Unity Asset Store** listing is coming soon.
 
 The [installation guide](https://k1lly0u.github.io/JoltPhysicsUnityDocs/manual/installation.html) covers each route,
 updating, removing the package and importing the samples.
