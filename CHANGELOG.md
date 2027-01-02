@@ -7,6 +7,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.3] - 2027-01-02
+
+### Fixed
+
+- Making and disposing native objects on several threads at once could crash. A disposed wrapper stayed in the handle
+  cache until after its native object was freed, so another thread that got the same address received that wrapper.
+
 ## [1.0.2] - 2027-01-01
 
 ### Changed
@@ -111,7 +118,8 @@ First release, built on Jolt Physics 5.7.0.
 - The macOS, iOS and Windows arm64 libraries do not yet attach IL2CPP worker threads once, so contact and filter
   callbacks there still make a little garbage on worker threads. The next native build adds it.
 
-[Unreleased]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/k1lly0u/JoltPhysicsUnity/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/k1lly0u/JoltPhysicsUnity/releases/tag/v1.0.0

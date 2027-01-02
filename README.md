@@ -71,10 +71,10 @@ Requires **Unity 6000.3** or later. Burst, Collections and Mathematics are insta
 **Git URL (recommended).** Open Window > Package Manager, click **+**, choose **Install package from git URL** and enter
 
 ```
-https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.2
+https://github.com/k1lly0u/JoltPhysicsUnity.git#v1.0.3
 ```
 
-**Tarball.** Download `com.blackout.joltphysics-1.0.2.tgz` from
+**Tarball.** Download `com.blackout.joltphysics-1.0.3.tgz` from
 [Releases](https://github.com/k1lly0u/JoltPhysicsUnity/releases) and choose **+ > Install package from tarball**.
 
 **OpenUPM.** With the [openupm command line tool](https://openupm.com/docs/getting-started-cli.html), run this in your project folder:

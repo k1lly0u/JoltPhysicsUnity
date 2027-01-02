@@ -125,7 +125,8 @@ namespace Jolt.Physics
 
         /// <summary>
         /// Runs the dispose logic once. Calls <see cref="DisposeManaged"/> when <paramref name="disposing"/> is true,
-        /// then <see cref="DisposeNative"/> when there is a pointer this wrapper owns.
+        /// then removes the wrapper from the handle cache, then calls <see cref="DisposeNative"/> when there is a pointer
+        /// this wrapper owns.
         /// </summary>
         /// <param name="disposing">True from <see cref="Dispose"/>, false from the finalizer.</param>
         protected virtual void Dispose(bool disposing)
@@ -136,10 +137,15 @@ namespace Jolt.Physics
             if (disposing)
                 DisposeManaged();
 
-            if (Handle != IntPtr.Zero && OwnsHandle)
+            // Leave the cache before the native object goes. Another thread may get the same address for a new object as
+            // soon as it is freed, and must not find this wrapper there.
+            NativeHandleCache.Remove(_handle, this);
+
+            if (_handle != IntPtr.Zero && OwnsHandle)
                 DisposeNative();
 
-            Handle = IntPtr.Zero;
+            // Not through Handle: the cache entry for this address may already belong to another wrapper.
+            _handle = IntPtr.Zero;
         }
 
         /// <summary>Override to release managed resources. Not called from the finalizer.</summary>

@@ -144,7 +144,8 @@ namespace Jolt.Physics
         {
             if (Cache.TryGetValue(handle, out WeakReference weak) && weak.IsAlive)
             {
-                if (weak.Target is T t)
+                // A wrapper that is being disposed is about to lose its pointer, so it counts as gone.
+                if (weak.Target is T { IsDisposed: false } t)
                 {
                     instance = t;
                     return true;
